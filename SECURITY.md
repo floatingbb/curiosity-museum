@@ -1,8 +1,7 @@
 # Security and privacy
 
-This is a loopback-only, single-owner starter. Keep the repository private until
-you have reviewed its content and history. Do not upload secrets, local data,
-personal notes, browser exports or configuration from another running service.
+This application runs locally for one user. Do not upload API keys, local data,
+personal notes, browser exports or environment configuration to the repository.
 
 AI credentials stay on the local server. Browser settings are not persisted.
 Generation sends only the requested topic, retrieved public materials and the
