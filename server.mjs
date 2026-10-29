@@ -1,7 +1,7 @@
 import http from'node:http';import {fileURLToPath,pathToFileURL}from'node:url';import path from'node:path';import fs from'node:fs/promises';import{randomBytes,randomUUID,timingSafeEqual}from'node:crypto';
 import{InputError,validateGenerated,makePrompt}from'./lib/exhibit.mjs';import{boundedFetch,research,findCover}from'./lib/research.mjs';
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
-const safeEqual=(a,b)=>typeof a==='string'&&typeof b==='string'&&a.length===b.length&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
+const safeEqual=(a,b)=>{if(typeof a!=='string'||typeof b!=='string')return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);};
 export function providerConfig(raw){
  const base=String(raw.baseUrl||'').trim(),model=String(raw.model||'').trim(),key=String(raw.apiKey||'').trim();
  if(!base)return{baseUrl:base,model,apiKey:key,allowLocal:!!raw.allowLocal};
@@ -22,6 +22,15 @@ export async function createMuseum({projectRoot=ROOT,dataDir=path.join(projectRo
  const template=JSON.parse(await fs.readFile(path.join(projectRoot,'templates','exhibit-template.json'),'utf8'));
  async function library(){try{const rows=JSON.parse(await fs.readFile(path.join(dataDir,'exhibits.json'),'utf8'));if(!Array.isArray(rows))throw Error();return rows;}catch(e){if(e.code==='ENOENT')return[];throw new InputError('本机展品库无法读取，请先备份 data 文件夹后检查格式',500);}}
  async function writeJson(name,data){await fs.mkdir(path.dirname(name),{recursive:true});const tmp=name+'.'+randomUUID()+'.tmp';await fs.writeFile(tmp,JSON.stringify(data,null,2),{mode:0o600});await fs.rename(tmp,name);}
+ async function drafts(){try{const names=await fs.readdir(path.join(dataDir,'drafts'));return Promise.all(names.filter(n=>/^generated-[0-9a-f-]{36}\.json$/.test(n)).map(async n=>JSON.parse(await fs.readFile(path.join(dataDir,'drafts',n),'utf8'))));}catch(e){if(e.code==='ENOENT')return[];throw new InputError('草稿库无法读取，未生成不完整备份',500);}}
+ const queue=operation=>{const result=saveQueue.then(operation);saveQueue=result.catch(()=>{});return result;};
+ function restoredExhibit(raw,ids){
+  if(!raw||!/^generated-[0-9a-f-]{36}$/.test(raw.id))throw new InputError('备份中的展品编号无效');
+  const out=validateGenerated(raw,ids),safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&value.length<2500;}catch{return false;}};
+  if(!Array.isArray(raw.sources)||raw.sources.length<1||raw.sources.length>10||raw.sources.some(row=>!Array.isArray(row)||row.length!==3||row.some(x=>typeof x!=='string'||x.length>5000)||!safeUrl(row[1])))throw new InputError('备份中的资料来源无效');
+  const c=raw.cover;if(!c||typeof c!=='object'||!Object.values(c).every(x=>typeof x==='string'&&x.length<5000)||!(c.src==='/assets/placeholder.svg'||/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(c.src))||!safeUrl(c.source)||!safeUrl(c.licenseUrl))throw new InputError('备份中的封面或授权信息无效');
+  return{...out,id:raw.id,generated:true,reviewStatus:'pending',sources:raw.sources,cover:c,generatedAt:Number.isFinite(Date.parse(raw.generatedAt))?raw.generatedAt:new Date().toISOString()};
+ }
  const json=(res,status,body)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(body));};
  const server=http.createServer(async(req,res)=>{
   // Loopback only, strict Host + Origin + cookie + CSRF. Do not expose this
@@ -30,14 +39,29 @@ export async function createMuseum({projectRoot=ROOT,dataDir=path.join(projectRo
   if(!validHosts.includes(host)){json(res,403,{error:'只允许本机访问'});return;}
   const origin='http://'+host;let url;try{url=new URL(req.url,origin);}catch{json(res,400,{error:'请求路径不正确'});return;}
   const cookie=req.headers.cookie?.split(';').map(s=>s.trim()).find(s=>s.startsWith('museum_session='))?.slice('museum_session='.length);
-  const authenticated=safeEqual(cookie,session);
   try{
+   const authenticated=safeEqual(cookie,session);
    if(url.pathname.startsWith('/api/')){
     if(!authenticated)throw new InputError('请先打开本机博物馆首页',401);
     if(req.method==='POST'&&(req.headers.origin!==origin||!safeEqual(req.headers['x-museum-csrf'],csrf)))throw new InputError('请求来源或会话校验失败',403);
     if(req.method==='GET'&&url.pathname==='/api/session'){json(res,200,{csrf,configured:!!(provider.baseUrl&&provider.model&&provider.apiKey),baseUrl:provider.baseUrl,model:provider.model});return;}
+    if(req.method==='GET'&&url.pathname==='/api/backup'){const backup=await queue(async()=>({version:1,exhibits:await library(),drafts:await drafts()}));json(res,200,backup);return;}
+    if(req.method==='POST'&&url.pathname==='/api/restore'){
+     const body=await readJson(req,16*1024*1024);
+     if(body?.version!==1||!Array.isArray(body.exhibits)||!Array.isArray(body.drafts)||body.exhibits.length>500||body.drafts.length>1000)throw new InputError('完整备份中的展品库格式或数量无效');
+     const result=await queue(async()=>{
+      const existing=await library(),ids=[...seeds,...existing,...body.exhibits].map(e=>e?.id);
+      const incoming=body.exhibits.map(e=>restoredExhibit(e,ids)),pending=body.drafts.map(e=>restoredExhibit(e,ids));
+      if(new Set(incoming.map(e=>e.id)).size!==incoming.length||new Set(pending.map(e=>e.id)).size!==pending.length)throw new InputError('备份中有重复的展品编号');
+      const merged=[...existing];for(const e of incoming)if(!merged.some(x=>x.id===e.id))merged.push({...e,no:String(seeds.length+merged.length+1).padStart(3,'0')});
+      if(merged.length>500)throw new InputError('恢复后会超过 500 件新增展品上限');
+      // Validate the complete import before any writes; merge without replacing existing data.
+      const oldDraftIds=new Set((await drafts()).map(e=>e.id));for(const e of pending)if(!oldDraftIds.has(e.id))await writeJson(path.join(dataDir,'drafts',e.id+'.json'),e);
+      await writeJson(path.join(dataDir,'exhibits.json'),merged);return merged;
+     });json(res,200,{exhibits:result});return;
+    }
     if(req.method==='GET'&&url.pathname==='/api/catalog.js'){
-     res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end('globalThis.MUSEUM_LIBRARY='+JSON.stringify(await library()).replace(/</g,'\\u003c')+';');return;
+     const rows=await library();res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end('globalThis.MUSEUM_LIBRARY='+JSON.stringify(rows).replace(/</g,'\\u003c')+';');return;
     }
     if(req.method==='POST'&&url.pathname==='/api/provider'){
      const body=await readJson(req),sameDestination=String(body.baseUrl||'').trim().replace(/\/$/,'')===provider.baseUrl;

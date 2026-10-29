@@ -14,21 +14,42 @@ const $$ = s=>Array.from(document.querySelectorAll(s));
 const byId = id=>exhibits.find(e=>e.id===id);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='curiosity-museum-template-progress-v1';
+const RECORD_PREFIX=KEY+':record:';
+const validId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(id);
 function cleanState(raw){
  if(!raw || typeof raw!=='object' || Array.isArray(raw))throw Error('备份格式不正确');
- const saved=Array.isArray(raw.saved)?[...new Set(raw.saved.filter(id=>byId(id)))]:[];
- const learned=Array.isArray(raw.learned)?[...new Set(raw.learned.filter(id=>byId(id)))]:[];
- const history=Array.isArray(raw.history)?raw.history.filter(h=>h&&byId(h.id)&&typeof h.at==='string'&&Number.isFinite(Date.parse(h.at))).slice(0,100):[];
- const notes={}; for(const e of exhibits) if(raw.notes && typeof raw.notes[e.id]==='string') notes[e.id]=raw.notes[e.id].slice(0,10000);
- const daily=raw.daily&&/^\d{4}-\d{2}-\d{2}$/.test(raw.daily.day)&&(raw.daily.id===null||byId(raw.daily.id))?{day:raw.daily.day,id:raw.daily.id}:null;
+ const saved=Array.isArray(raw.saved)?[...new Set(raw.saved.filter(validId))]:[];
+ const learned=Array.isArray(raw.learned)?[...new Set(raw.learned.filter(validId))]:[];
+ const history=Array.isArray(raw.history)?raw.history.filter(h=>h&&validId(h.id)&&typeof h.at==='string'&&Number.isFinite(Date.parse(h.at))).slice(0,100):[];
+ const notes={}; for(const [id,value]of Object.entries(raw.notes||{}))if(validId(id)&&!['__proto__','constructor','prototype'].includes(id)&&typeof value==='string')notes[id]=value.slice(0,10000);
+ const daily=raw.daily&&/^\d{4}-\d{2}-\d{2}$/.test(raw.daily.day)&&(raw.daily.id===null||validId(raw.daily.id))?{day:raw.daily.day,id:raw.daily.id}:null;
  return {version:1,saved,learned,history,notes,daily};
 }
+function readStoredState(){
+ const raw=localStorage.getItem(KEY),out=raw?cleanState(JSON.parse(raw)):cleanState({});
+ for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key?.startsWith(RECORD_PREFIX))continue;const [kind,id]=key.slice(RECORD_PREFIX.length).split(':');if(!validId(id))continue;
+  let value;try{value=JSON.parse(localStorage.getItem(key));}catch{continue;}
+  if(['saved','learned'].includes(kind)&&typeof value==='boolean')out[kind]=value?[...new Set([...out[kind],id])]:out[kind].filter(x=>x!==id);
+  if(kind==='notes'&&typeof value==='string'&&!['__proto__','constructor','prototype'].includes(id))out.notes[id]=value.slice(0,10000);
+  if(kind==='history'&&typeof value==='string'&&Number.isFinite(Date.parse(value)))out.history=[...out.history.filter(x=>x.id!==id),{id,at:value}];
+  if(kind==='daily'&&value&&/^\d{4}-\d{2}-\d{2}$/.test(value.day)&&(value.id===null||validId(value.id)))out.daily=value;
+ }
+ out.history.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));out.history=out.history.slice(0,100);return out;
+}
 let state=cleanState({}),storageOK=true;
-try{const raw=localStorage.getItem(KEY);if(raw)state=cleanState(JSON.parse(raw));localStorage.setItem(KEY,JSON.stringify(state));}catch{storageOK=false;}
+try{state=readStoredState();}catch{storageOK=false;}
+let persistedState=structuredClone(state);
 let view='all',category='全部',learningFilter='unread',current=null,tab='wonder',stopLab=()=>{},toastTimer,page=1,lastQuery='';
 const PAGE_SIZE=18;
 function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;return true;}catch{storageOK=false;toast('浏览器无法保存，请导出备份以保留记录。');return false;}}
+function persist(){try{
+ // Each changed item has its own key: an older tab cannot replace unrelated records.
+ for(const kind of ['saved','learned'])for(const id of new Set([...state[kind],...persistedState[kind]]))if(state[kind].includes(id)!==persistedState[kind].includes(id))localStorage.setItem(RECORD_PREFIX+kind+':'+id,JSON.stringify(state[kind].includes(id)));
+ for(const [id,value]of Object.entries(state.notes))if(value!==persistedState.notes[id])localStorage.setItem(RECORD_PREFIX+'notes:'+id,JSON.stringify(value));
+ for(const row of state.history)if(row.at!==persistedState.history.find(x=>x.id===row.id)?.at)localStorage.setItem(RECORD_PREFIX+'history:'+row.id,JSON.stringify(row.at));
+ if(JSON.stringify(state.daily)!==JSON.stringify(persistedState.daily))localStorage.setItem(RECORD_PREFIX+'daily:selection',JSON.stringify(state.daily));
+ state=readStoredState();persistedState=structuredClone(state);storageOK=true;return true;
+ }catch{storageOK=false;toast('浏览器无法保存，请导出备份以保留记录。');return false;}}
 function dailyIndex(date=new Date()){return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)%exhibits.length;}
 function chooseDaily(date,learned,previous){
  const day=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
@@ -81,7 +102,7 @@ function render(){
  $$('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view));});
  const cats=['全部',...new Set(exhibits.map(e=>e.category))];$('#filters').innerHTML=cats.map(c=>`<button data-category="${c}" class="${c===category?'active':''}" aria-pressed="${c===category}">${c}</button>`).join('');
  const q=$('#search').value.trim().toLowerCase();
- let list=view==='history'?[...new Set(state.history.map(h=>h.id))].map(byId):exhibits.filter(e=>view!=='saved'||state.saved.includes(e.id));
+ let list=view==='history'?[...new Set(state.history.map(h=>h.id))].map(byId).filter(Boolean):exhibits.filter(e=>view!=='saved'||state.saved.includes(e.id));
  list=list.filter(e=>(category==='全部'||e.category===category)&&[e.title,e.tags,e.question,e.summary,e.category,e.wonder,...e.story.flat()].join(' ').toLowerCase().includes(q));
  const readCount=list.filter(e=>state.learned.includes(e.id)).length;
  $('#learning-filters').innerHTML=[['unread','未学习',list.length-readCount],['learned','已学习',readCount],['all','全部',list.length]].map(([key,label,count])=>`<button data-learning-filter="${key}" class="${learningFilter===key?'active':''}" aria-pressed="${learningFilter===key}">${label} <span>${count}</span></button>`).join('');
@@ -203,13 +224,20 @@ $('#tab-content').addEventListener('click',event=>{const b=event.target.closest(
 $('#note').addEventListener('input',()=>{if(!current)return;state.notes[current.id]=$('#note').value;$('#note-status').textContent=persist()?'已自动保存 · '+new Date().toLocaleTimeString('zh-CN'):'无法本地保存，请导出备份';});
 $('#portal-go').onclick=()=>openExhibit(current.related);
 $('#help').onclick=()=>$('#guide').showModal();$('#close-guide').onclick=()=>$('#guide').close();$('#start-visit').onclick=()=>$('#guide').close();
-$('#export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='CuriosityMuseum-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('已生成备份，请保留下载的 JSON 文件');};
+function downloadBackup(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+$('#export').onclick=async()=>{const button=$('#export');button.disabled=true;try{const response=await fetch('/api/backup',{credentials:'same-origin',cache:'no-store'});const library=await response.json();if(!response.ok)throw Error(library.error||'无法读取展品库，未生成不完整备份');if(!persist())throw Error('无法读取最新学习记录，请检查浏览器存储后重试');downloadBackup({version:2,kind:'curiosity-museum-backup',progress:state,library,exportedAt:new Date().toISOString()},'CuriosityMuseum-backup-'+new Date().toISOString().slice(0,10)+'.json');toast('已导出完整备份：学习记录、新增展品与草稿（不含密钥）');}catch(error){toast(error.message);}finally{button.disabled=false;}};
 $('#import').onclick=()=>$('#import-file').click();
-$('#import-file').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{if(file.size>16*1024*1024)throw Error('备份文件过大');const raw=JSON.parse(await file.text());if(raw.version!==1||!Array.isArray(raw.saved)||!Array.isArray(raw.history)||!raw.notes||typeof raw.notes!=='object')throw Error('请选择本馆导出的备份文件');const incoming=cleanState(raw);state.saved=[...new Set([...state.saved,...incoming.saved])];state.learned=[...new Set([...state.learned,...incoming.learned])];state.notes={...incoming.notes,...state.notes};const combined=[...state.history,...incoming.history].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));state.history=combined.filter((h,i)=>combined.findIndex(x=>x.id===h.id)===i).slice(0,100);const ok=persist();render();if(current)updateLearned();toast(ok?'已合并备份，已有的同名笔记优先保留':'已合并，但无法本地保存，请重新导出备份');}catch(error){toast(error.message==='备份文件过大'||error.message==='请选择本馆导出的备份文件'?error.message:'无法读取备份，请检查文件格式');}event.target.value='';});
+$('#import-file').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{
+ if(file.size>16*1024*1024)throw Error('备份文件过大');const backup=JSON.parse(await file.text()),raw=backup.version===2&&backup.kind==='curiosity-museum-backup'?backup.progress:backup;
+ if(raw?.version!==1||!Array.isArray(raw.saved)||!Array.isArray(raw.history)||!raw.notes||typeof raw.notes!=='object')throw Error('请选择本馆导出的备份文件');const incoming=cleanState(raw);
+ if(backup.version===2){const sessionResponse=await fetch('/api/session',{credentials:'same-origin',cache:'no-store'}),session=await sessionResponse.json();if(!sessionResponse.ok)throw Error(session.error);const response=await fetch('/api/restore',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Museum-CSRF':session.csrf},body:JSON.stringify(backup.library)}),data=await response.json();if(!response.ok)throw Error(data.error||'展品恢复失败，未导入学习记录');for(const e of data.exhibits)if(!byId(e.id)){exhibits.push(e);if(e.cover)covers[e.id]=e.cover;}}
+ if(!persist())throw Error('无法保存学习记录，请检查浏览器存储');state.saved=[...new Set([...state.saved,...incoming.saved])];state.learned=[...new Set([...state.learned,...incoming.learned])];state.notes={...incoming.notes,...state.notes};const combined=[...state.history,...incoming.history].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));state.history=combined.filter((h,i)=>combined.findIndex(x=>x.id===h.id)===i).slice(0,100);const ok=persist();render();if(current)updateLearned();toast(ok?'已合并备份，已有的同名笔记优先保留':'已合并，但无法本地保存，请重新导出备份');
+ }catch(error){toast(error.message||'无法读取备份，请检查文件格式');}event.target.value='';});
+window.addEventListener('storage',event=>{if(event.key!==KEY&&!event.key?.startsWith(RECORD_PREFIX))return;try{state=readStoredState();persistedState=structuredClone(state);render();if(current){updateLearned();updateSave();if(document.activeElement!==$('#note'))$('#note').value=state.notes[current.id]||'';}}catch{toast('其他页面的记录暂时无法读取，已有记录未清除');}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderHero();});
 function turnPage(delta){page+=delta;render();$('#cards').scrollIntoView({behavior:'smooth',block:'start'});}
 $('#prev-page').addEventListener('click',()=>turnPage(-1));$('#next-page').addEventListener('click',()=>turnPage(1));
-render();if(!storageOK)setTimeout(()=>toast('本地保存不可用，参观后请导出备份。'),500);
+render();if(!storageOK)setTimeout(()=>toast('本地保存不可用，参观后请导出备份。'),500);else if(!Array.isArray(globalThis.MUSEUM_LIBRARY))setTimeout(()=>toast('新增展品库未加载，相关学习记录已保留，请刷新重试。'),500);
 
 (()=>{
  let csrf='',draft=null,configured=false;

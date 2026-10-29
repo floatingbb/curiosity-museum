@@ -2,8 +2,8 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const source=fs.readFileSync(__dirname+'/../public/app.js','utf8');
 const html=fs.readFileSync(__dirname+'/../public/index.html','utf8');
 const storage=new Map();
-function fixture(network){
- const nodes=new Map(),groups={},frames=new Map();let frameId=0,clock=0;
+function fixture(network,profileStorage=new Map(),catalog=[]){
+ const nodes=new Map(),groups={},frames=new Map(),downloads=[],windowEvents={};let frameId=0,clock=0;
  const paint=new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),measureText:s=>({width:s.length*7})},{get:(o,k)=>k in o?o[k]:()=>{}});
  class El{
   constructor(id=''){this.id=id;this.dataset={};this.events={};this.value='';this.textContent='';this.hidden=false;this.open=false;this.attrs={};this.style={};this.files=[];this._html='';this.children=[];this.classList={toggle(){},add(){},remove(){}};}
@@ -18,8 +18,8 @@ function fixture(network){
  groups['nav button']=['all','saved','history'].map(x=>{const e=new El();e.dataset.view=x;return e;});
  groups['.tabs button']=['wonder','story','lab','sources'].map(x=>{const e=new El();e.dataset.tab=x;return e;});groups['#tab-content input']=[];
  const document={hidden:false,activeElement:null,getElementById:id=>nodes.get('#'+id)||null,querySelector:s=>nodes.get(s)||null,querySelectorAll:s=>groups[s]||[],createElement:()=>new El(),body:new El(),addEventListener(){}};
- const context={document,window:{scrollTo(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},console,Date,Math,Number,JSON,Array,Object,String,Set,Error,Blob,URL:class extends URL{static createObjectURL(){return 'blob:qa'}static revokeObjectURL(){}},URLSearchParams,AbortController,AbortSignal,fetch:network||(async()=>{throw Error('Offline test')}),setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>clock}};
+ const context={MUSEUM_LIBRARY:catalog??undefined,document,window:{scrollTo(){},addEventListener:(name,fn)=>{windowEvents[name]=fn;}},localStorage:{get length(){return profileStorage.size;},key:i=>[...profileStorage.keys()][i]??null,getItem:k=>profileStorage.get(k)??null,setItem:(k,v)=>profileStorage.set(k,v)},structuredClone,console,Date,Math,Number,JSON,Array,Object,String,Set,Error,Blob,URL:class extends URL{static createObjectURL(blob){downloads.push(blob);return 'blob:qa'}static revokeObjectURL(){}},URLSearchParams,AbortController,AbortSignal,fetch:network||(async()=>{throw Error('Offline test')}),setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelAnimationFrame:id=>frames.delete(id),performance:{now:()=>clock}};
  vm.createContext(context);vm.runInContext(source+'\nglobalThis.api={openExhibit,showTab,toggleSave,toggleLearned,chooseDaily,cleanState,render,getState:()=>state,getCurrent:()=>current,getToday:()=>today,getExhibits:()=>exhibits};',context);
- return {api:context.api,nodes,groups,async tick(){clock+=16.6667;const jobs=[...frames.values()];frames.clear();jobs.forEach(fn=>fn(clock));},get frames(){return frames.size}};
+ return {api:context.api,nodes,groups,downloads,storage:profileStorage,storageEvent:event=>windowEvents.storage?.(event),async tick(){clock+=16.6667;const jobs=[...frames.values()];frames.clear();jobs.forEach(fn=>fn(clock));},get frames(){return frames.size}};
 }
 module.exports={fixture};

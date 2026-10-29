@@ -1,5 +1,6 @@
 import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs/promises';import path from'node:path';import os from'node:os';
 import{createMuseum,providerConfig}from'../server.mjs';import{validateGenerated}from'../lib/exhibit.mjs';import{validateSourceUrl,boundedFetch}from'../lib/research.mjs';import{scanEntries,listSourceFiles,ROOT}from'../scripts/audit-privacy.mjs';
+import http from 'node:http';
 const example=JSON.parse(await fs.readFile(new URL('../templates/example-exhibit.json',import.meta.url),'utf8'));
 const credential='synthetic-test-credential-not-a-real-key';
 async function fixture(){
@@ -56,6 +57,28 @@ test('upstream errors and malformed AI cannot expose credentials or create a lib
  const f=await fixture();try{f.setInvalid();const r=await f.call('/api/generate',{topic:'复数迭代'});assert.equal(r.status,422);assert(!(await r.text()).includes(credential));assert.equal((await(await f.call('/api/library')).json()).exhibits.length,0);}finally{await f.close();}
 });
 test('external response limits are enforced',async()=>{await assert.rejects(()=>boundedFetch('https://example.com/',{},async()=>new Response('x'.repeat(100)),10));});
+
+test('non-ASCII session and CSRF values are rejected without stopping the server',async()=>{
+ const f=await fixture();try{
+  const status=await new Promise((resolve,reject)=>{http.get(f.origin+'/api/session',{headers:{Cookie:'museum_session='+String.fromCharCode(233).repeat(64)}},r=>{r.resume();r.on('end',()=>resolve(r.statusCode));}).on('error',reject);});assert.equal(status,401);
+  assert.equal((await f.call('/api/provider',{clear:true},{'X-Museum-CSRF':String.fromCharCode(233).repeat(64)})).status,403);assert.equal((await f.call('/api/session')).status,200);
+ }finally{await f.close();}
+});
+
+test('full backup restores exhibits and drafts idempotently and rejects unsafe imports before writing',async()=>{
+ const a=await fixture(),b=await fixture();try{
+  const first=(await(await a.call('/api/generate',{topic:'复数迭代'})).json()).draft;await a.call('/api/library',{draftId:first.id});const second=(await(await a.call('/api/generate',{topic:'复数迭代'})).json()).draft;
+  const backup=await(await a.call('/api/backup')).json();assert.equal(backup.exhibits.length,1);assert.equal(backup.drafts.length,2);assert(!JSON.stringify(backup).includes(credential));
+  assert.equal((await b.call('/api/restore',backup,{Origin:'https://evil.example'})).status,403);
+  const corrupt=structuredClone(backup);corrupt.exhibits[0].sources[0][1]='javascript:alert(1)';assert.equal((await b.call('/api/restore',corrupt)).status,400);assert.equal((await(await b.call('/api/library')).json()).exhibits.length,0);
+  const imported=await b.call('/api/restore',backup);assert.equal(imported.status,200);assert.equal((await imported.json()).exhibits[0].no,'007');assert.equal((await b.call('/api/restore',backup)).status,200);
+  const restored=await(await b.call('/api/backup')).json();assert.equal(restored.exhibits.length,1);assert.equal(restored.drafts.length,2);assert.equal((await b.call('/api/library',{draftId:second.id})).status,200);assert.equal((await(await b.call('/api/library')).json()).exhibits[1].no,'008');
+ }finally{await a.close();await b.close();}
+});
+
+test('broken library returns an error rather than an incomplete full backup',async()=>{
+ const f=await fixture();try{await fs.writeFile(path.join(f.dataDir,'exhibits.json'),'broken');assert.equal((await f.call('/api/backup')).status,500);assert.equal((await f.call('/api/catalog.js')).status,500);assert.equal((await f.call('/api/session')).status,200);}finally{await f.close();}
+});
 test('privacy audit detects runtime paths, credentials, bindings and personal paths without printing values',()=>{
  const bytes=Buffer.from('not-a-secret');assert(scanEntries([{name:'data/library.json',bytes}]).length);assert(scanEntries([{name:'.env',bytes}]).length);
  for(const secret of ['sk-'+('x'.repeat(30)),'ghp_'+('x'.repeat(30)),'appgprj_'+('a'.repeat(32)),'https://private.example.'+'chatgpt.site','C:\\Users\\example-user\\file'])assert(scanEntries([{name:'leak.txt',bytes:Buffer.from(secret)}]).length);
