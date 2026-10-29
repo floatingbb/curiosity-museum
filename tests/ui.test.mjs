@@ -28,6 +28,10 @@ test('full UI backup exports library and progress, imports library before genera
 test('library export failure never downloads a misleading partial full backup',async()=>{
  const f=fixture(async url=>({ok:url!=='/api/backup',json:async()=>({error:'Library unavailable',csrf:'test'})}));await f.nodes.get('#export').click();assert.equal(f.downloads.length,0);assert.equal(f.nodes.get('#export').disabled,false);
 });
+
+test('storage quota failure still permits backing up unsaved in-memory learning records',async()=>{
+ const storage=new Map();storage.set=()=>{throw Error('Quota exceeded');};const f=fixture(async()=>({ok:true,json:async()=>({version:1,exhibits:[],drafts:[]})}),storage);f.api.toggleLearned('lens');await f.nodes.get('#export').click();const backup=JSON.parse(await f.downloads.at(-1).text());assert(backup.progress.learned.includes('lens'));
+});
 test('six seed labs, manual learning, bookmarking, notes and source tabs remain usable',async()=>{
  const f=fixture(),{api,nodes,groups}=f;assert.equal(api.getExhibits().length,6);assert.equal(api.getState().learned.length,0);assert.equal(api.getState().saved.length,0);
  for(const id of ['pendulum','shrimp','gears','fractal','ferro','lens']){
