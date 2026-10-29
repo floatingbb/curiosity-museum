@@ -1,0 +1,25 @@
+# Only source, six starter exhibits and documentation belong in this repository.
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+data/
+backups/
+exports/
+logs/
+node_modules/
+coverage/
+*.log
+*.sqlite*
+*.db
+*.zip
+*.tar*
+.wrangler/
+.sites-runtime/
+.openai/
+.codex/
+.agents/
+.DS_Store
+Thumbs.db

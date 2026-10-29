@@ -1,0 +1,68 @@
+{
+  "pendulum": {
+    "alt": "双摆运动的长曝光轨迹照片",
+    "kind": "长曝光实拍",
+    "author": "Cristian V.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chaos_Theory_%26_Double_Pendulum_-_1.jpg",
+    "changes": "仅缩小尺寸、转换为 JPEG；页面展示时可能裁切，未改变科学内容。此图片依原授权分发。",
+    "src": "/assets/pendulum.jpg",
+    "credit": "Cristian V."
+  },
+  "shrimp": {
+    "alt": "雀尾螳螂虾 Odontodactylus scyllarus 的水下照片",
+    "kind": "生物实拍",
+    "author": "Thierry Peres",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Odontodactylus_scyllarus.jpg",
+    "changes": "仅缩小尺寸、转换为 JPEG；页面展示时可能裁切，未改变科学内容。此图片依原授权分发。",
+    "src": "/assets/shrimp.jpg",
+    "credit": "Thierry Peres"
+  },
+  "gears": {
+    "alt": "安提基特拉机械 A 残片背面的馆藏照片",
+    "kind": "馆藏照片",
+    "author": "Logg Tandy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Back).webp",
+    "changes": "仅缩小尺寸、转换为 JPEG；页面展示时可能裁切，未改变科学内容。此图片依原授权分发。",
+    "src": "/assets/gears.jpg",
+    "credit": "Logg Tandy"
+  },
+  "fractal": {
+    "alt": "曼德博集合局部的数值计算图像",
+    "kind": "数学计算图",
+    "author": "Aokoroko",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Mandelbrot_Set_Image_100.png",
+    "changes": "仅缩小尺寸、转换为 JPEG；页面展示时可能裁切，未改变科学内容。此图片依原授权分发。",
+    "src": "/assets/fractal.jpg",
+    "credit": "Aokoroko"
+  },
+  "ferro": {
+    "alt": "磁场作用下出现尖峰的磁性流体实拍",
+    "kind": "实验实拍",
+    "author": "Steve Jurvetson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferrofluid_in_magnetic_field.jpg",
+    "changes": "仅缩小尺寸、转换为 JPEG；页面展示时可能裁切，未改变科学内容。此图片依原授权分发。",
+    "src": "/assets/ferro.jpg",
+    "credit": "Steve Jurvetson"
+  },
+  "lens": {
+    "alt": "韦布与哈勃观测数据呈现的爱因斯坦环图像",
+    "kind": "天文观测图",
+    "author": "ESA/Webb, NASA & CSA, G. Mahler Acknowledgement: M. A. McDonald",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spying_a_spiral_through_a_cosmic_lens_(potm2503a).jpg",
+    "changes": "仅缩小尺寸、转换为 JPEG；页面展示时可能裁切，未改变科学内容。此图片依原授权分发。",
+    "src": "/assets/lens.jpg",
+    "credit": "ESA/Webb, NASA & CSA, G. Mahler Acknowledgement: M. A. McDonald"
+  }
+}

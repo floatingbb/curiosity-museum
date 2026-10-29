@@ -1,0 +1,10 @@
+{
+  "name": "curiosity-museum-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A self-contained science museum starter with local data and bring-your-own AI credentials.",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": { "start": "node --env-file-if-exists=.env server.mjs", "test": "node --test", "audit:privacy": "node scripts/audit-privacy.mjs" },
+  "license": "MIT"
+}
