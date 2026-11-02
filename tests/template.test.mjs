@@ -3,10 +3,10 @@ import{createMuseum,providerConfig}from'../server.mjs';import{validateGenerated}
 import http from 'node:http';
 const example=JSON.parse(await fs.readFile(new URL('../templates/example-exhibit.json',import.meta.url),'utf8'));
 const credential='synthetic-test-credential-not-a-real-key';
-async function fixture(){
+async function fixture({labId}={}){
  const dataDir=await fs.mkdtemp(path.join(os.tmpdir(),'museum-template-test-')),calls=[];let invalid=false;
  const fetcher=async(url,options={})=>{calls.push({url:String(url),options});
-  if(String(url).includes('/chat/completions'))return Response.json({choices:[{message:{content:invalid?'not-json':JSON.stringify(example)}}]});
+  if(String(url).includes('/chat/completions'))return Response.json({choices:[{message:{content:invalid?'not-json':JSON.stringify(labId===undefined?example:{...example,labId})}}]});
   if(String(url).includes('commons.wikimedia.org'))return Response.json({query:{pages:{}}});
   if(String(url).includes('zh.wikipedia.org'))return Response.json({query:{pages:{12:{pageid:12,title:'复数迭代',extract:'数学迭代的公开资料。'.repeat(100)}}}});
   return new Response('<html><title>Public source</title><main>'+('公开科学资料。'.repeat(100))+'</main></html>');
@@ -57,6 +57,17 @@ test('upstream errors and malformed AI cannot expose credentials or create a lib
  const f=await fixture();try{f.setInvalid();const r=await f.call('/api/generate',{topic:'复数迭代'});assert.equal(r.status,422);assert(!(await r.text()).includes(credential));assert.equal((await(await f.call('/api/library')).json()).exhibits.length,0);}finally{await f.close();}
 });
 test('external response limits are enforced',async()=>{await assert.rejects(()=>boundedFetch('https://example.com/',{},async()=>new Response('x'.repeat(100)),10));});
+
+test('preset experiment association survives generation, reload and full restore; the directory needs no provider',async()=>{
+ const a=await fixture({labId:'birthday'}),b=await fixture();try{
+  const directory=await a.call('/api/labs');assert.equal(directory.status,200);assert.equal((await directory.json()).labs.length,94);assert.equal(a.calls.length,0);
+  const page=await fetch(a.origin+'/labs.html');assert.equal(page.status,200);assert(page.headers.get('set-cookie'));assert((await page.text()).includes('/museum-labs.js'));
+  for(const p of ['/museum-labs.js','/museum-labs.css','/lab-browser.js','/lab-browser.css'])assert.equal((await a.call(p)).status,200);
+  const generated=await a.call('/api/generate',{topic:'生日碰撞'});assert.equal(generated.status,200);const draft=(await generated.json()).draft;assert.equal(draft.labId,'birthday');await a.call('/api/library',{draftId:draft.id});
+  const backup=await(await a.call('/api/backup')).json();assert.equal((await b.call('/api/restore',backup)).status,200);assert.equal((await(await b.call('/api/library')).json()).exhibits[0].labId,'birthday');assert((await(await b.call('/api/catalog.js')).text()).includes('birthday'));
+  const payload=JSON.parse(a.calls.find(x=>x.url.includes('/chat/completions')).options.body);assert(JSON.parse(payload.messages[1].content).experimentOptions.some(x=>x.id==='birthday'));
+ }finally{await a.close();await b.close();}
+});
 
 test('non-ASCII session and CSRF values are rejected without stopping the server',async()=>{
  const f=await fixture();try{

@@ -1,0 +1,3152 @@
+[
+  {
+    "id": "tardigrade",
+    "title": "把水分条件接起来",
+    "kind": "生物过程示意",
+    "goal": "先让环境逐步变干，再恢复水分，观察活动形态与收缩形态的区别。",
+    "controls": [
+      {
+        "label": "环境水分示意",
+        "min": 0,
+        "max": 100,
+        "value": 80,
+        "step": 1,
+        "unit": "%"
+      },
+      {
+        "label": "观察放大",
+        "min": 1,
+        "max": 3,
+        "value": 2,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "形态状态示意，不预测任何物种的存活率、耐受温度或复苏时间。",
+    "sources": [
+      [
+        "英国自然历史博物馆 · 极端环境中的生命",
+        "https://www.nhm.ac.uk/discover/life-in-earths-most-extreme-environments.html",
+        "水熊虫的干燥隐生与耐受条件"
+      ]
+    ]
+  },
+  {
+    "id": "axolotl",
+    "title": "沿着再生过程观察组织",
+    "kind": "生物过程示意",
+    "goal": "推进阶段，比较伤口闭合、芽基形成、分化与结构重建。",
+    "controls": [
+      {
+        "label": "过程阶段",
+        "min": 0,
+        "max": 3,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "伤口闭合",
+          "芽基形成",
+          "细胞分化",
+          "结构重建"
+        ]
+      },
+      {
+        "label": "观察位置",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "外层",
+          "内部",
+          "整体"
+        ]
+      }
+    ],
+    "boundary": "阶段没有对应天数；几何形状是概念绘图，不模拟具体动物的再生速度或成功率。",
+    "sources": [
+      [
+        "海洋生物实验室 MBL · Axolotl",
+        "https://www.mbl.edu/research/research-organisms/axolotl",
+        "模式动物与再生研究"
+      ]
+    ]
+  },
+  {
+    "id": "camouflage",
+    "title": "操控一块皮肤的像素",
+    "kind": "生物结构示意",
+    "goal": "分别改变色素囊的展开程度，观察覆盖面积如何改变外观。",
+    "controls": [
+      {
+        "label": "深色色素囊展开",
+        "min": 0,
+        "max": 100,
+        "value": 35,
+        "step": 1,
+        "unit": "%"
+      },
+      {
+        "label": "暖色色素囊展开",
+        "min": 0,
+        "max": 100,
+        "value": 60,
+        "step": 1,
+        "unit": "%"
+      }
+    ],
+    "boundary": "只示意色素囊展开；不包含反射细胞、神经控制或真实物种的颜色匹配算法。",
+    "sources": [
+      [
+        "Smithsonian Ocean · 章鱼与鱿鱼如何变色",
+        "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color",
+        "色素胞和快速变色机制"
+      ]
+    ]
+  },
+  {
+    "id": "biolum",
+    "title": "给化学发光配齐参与物",
+    "kind": "化学配对示意",
+    "goal": "改变两种反应参与物的计数，找出限制反应的一方。",
+    "controls": [
+      {
+        "label": "发光底物示意份数",
+        "min": 0,
+        "max": 20,
+        "value": 12,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "氧示意份数",
+        "min": 0,
+        "max": 20,
+        "value": 8,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "1:1 配对仅用于限制反应物的教学；不代表真实反应计量、光子产率或发光强度。",
+    "sources": [
+      [
+        "NOAA · 什么是生物发光",
+        "https://oceanservice.noaa.gov/facts/biolum.html",
+        "定义、生态用途及与生物荧光的区别"
+      ]
+    ]
+  },
+  {
+    "id": "screw",
+    "title": "旋转螺旋，把入口水带向高处",
+    "kind": "机械运动示意",
+    "goal": "改变螺旋转角与倾角，跟随示意水包的位置。",
+    "controls": [
+      {
+        "label": "旋转进度",
+        "min": 0,
+        "max": 720,
+        "value": 0,
+        "step": 5,
+        "unit": "°"
+      },
+      {
+        "label": "螺旋倾角",
+        "min": 10,
+        "max": 45,
+        "value": 25,
+        "step": 1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "只展示受槽壁约束的水包随旋转被提升的运动关系，不预测扬程、泄漏或流量。",
+    "sources": [
+      [
+        "Smithsonian 美国历史博物馆 · Archimedes Screw",
+        "https://americanhistory.si.edu/collections/object/nmah_1184203",
+        "螺旋提水器馆藏与用途"
+      ],
+      [
+        "英国科学博物馆 · 螺旋提水模型",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co528321",
+        "历史演示装置"
+      ]
+    ]
+  },
+  {
+    "id": "concrete",
+    "title": "给裂隙引入水，观察修补假说",
+    "kind": "材料过程示意",
+    "goal": "切换裂隙宽度和含水条件，查看局部沉积可能发生的位置。",
+    "controls": [
+      {
+        "label": "裂隙示意宽度",
+        "min": 4,
+        "max": 35,
+        "value": 15,
+        "step": 1,
+        "unit": "像素"
+      },
+      {
+        "label": "环境含水条件",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "干燥",
+          "少量水",
+          "持续水接触"
+        ]
+      }
+    ],
+    "boundary": "可能路径的概念示意，不计算自修复速率、强度恢复或工程耐久性；不意味着所有古混凝土都会自愈。",
+    "sources": [
+      [
+        "MIT · 古罗马混凝土耐久性研究",
+        "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+        "石灰颗粒、热混合与自修补实验"
+      ]
+    ]
+  },
+  {
+    "id": "jacquard",
+    "title": "亲手改一张打孔卡",
+    "kind": "离散机械操作",
+    "goal": "选择卡片列和行，点击“翻转卡孔”，看对应经线的抬起状态。",
+    "controls": [
+      {
+        "label": "卡片列",
+        "min": 1,
+        "max": 8,
+        "value": 3,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "卡片行",
+        "min": 1,
+        "max": 6,
+        "value": 2,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "二进制卡孔与经线抬起的对应示意，未复原真实提花机的完整机械连接。",
+    "sources": [
+      [
+        "英国科学与工业博物馆 · Jacquard loom",
+        "https://blog.scienceandindustrymuseum.org.uk/jacquard-loom/",
+        "打孔卡与织造控制"
+      ],
+      [
+        "苏格兰国家博物馆 · 纺织与计算",
+        "https://www.nms.ac.uk/discover-catalogue/the-jacquard-loom-innovation-in-textiles-and-computing",
+        "提花织机的技术影响"
+      ]
+    ]
+  },
+  {
+    "id": "astrolabe",
+    "title": "用投影把天空放进圆盘",
+    "kind": "计算模型",
+    "goal": "改变纬度和恒星赤纬，观察上中天高度与极距投影。",
+    "controls": [
+      {
+        "label": "观察者纬度",
+        "min": 0,
+        "max": 65,
+        "value": 35,
+        "step": 1,
+        "unit": "°N"
+      },
+      {
+        "label": "恒星赤纬",
+        "min": -60,
+        "max": 80,
+        "value": 20,
+        "step": 1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "使用中天高度 h=90°−|φ−δ| 和北极切平面立体投影尺度；不是可用于航海的星盘复原。",
+    "sources": [
+      [
+        "牛津大学科学史博物馆 · 星盘资源",
+        "https://www.mhs.ox.ac.uk/astrolabe/index.html",
+        "星盘结构、用途与馆藏"
+      ],
+      [
+        "牛津大学 · 星盘目录",
+        "https://www.mhs.ox.ac.uk/astrolabe/catalogue/",
+        "实物与仪器差异"
+      ]
+    ]
+  },
+  {
+    "id": "monty",
+    "title": "实际运行三门游戏",
+    "kind": "随机试验",
+    "goal": "选择策略，再运行一批主持人按规则开门的游戏。",
+    "controls": [
+      {
+        "label": "策略",
+        "min": 0,
+        "max": 1,
+        "value": 1,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "不换门",
+          "换门"
+        ]
+      },
+      {
+        "label": "每批游戏数",
+        "min": 30,
+        "max": 1000,
+        "value": 300,
+        "step": 10,
+        "unit": ""
+      }
+    ],
+    "boundary": "主持人知道奖品位置、必开一扇未选中的羊门，并始终允许换门；这些条件改变，概率也会改变。",
+    "sources": [
+      [
+        "Wolfram MathWorld · Monty Hall Problem",
+        "https://mathworld.wolfram.com/MontyHallProblem.html",
+        "标准模型、条件与概率"
+      ]
+    ]
+  },
+  {
+    "id": "birthday",
+    "title": "生成一批房间，检查生日碰撞",
+    "kind": "随机试验",
+    "goal": "改变人数，重复生成生日并统计至少一次同生日的房间比例。",
+    "controls": [
+      {
+        "label": "每个房间人数",
+        "min": 2,
+        "max": 70,
+        "value": 23,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "房间数",
+        "min": 50,
+        "max": 1000,
+        "value": 300,
+        "step": 50,
+        "unit": ""
+      }
+    ],
+    "boundary": "假设 365 个生日等可能且彼此独立，忽略闰日和现实季节差异。",
+    "sources": [
+      [
+        "Wolfram MathWorld · Birthday Problem",
+        "https://mathworld.wolfram.com/BirthdayProblem.html",
+        "经典生日问题的计算与假设"
+      ]
+    ]
+  },
+  {
+    "id": "mobius",
+    "title": "沿带的边缘走完一圈",
+    "kind": "计算模型",
+    "goal": "改变半扭转次数与行走进度，跟踪一条边何时回到起点。",
+    "controls": [
+      {
+        "label": "半扭转次数",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "沿中心方向前进",
+        "min": 0,
+        "max": 720,
+        "value": 180,
+        "step": 5,
+        "unit": "°"
+      }
+    ],
+    "boundary": "理想参数曲面投影；不模拟纸带的弹性或剪开过程。奇数半扭转为单边，偶数为双边。",
+    "sources": [
+      [
+        "Wolfram MathWorld · Möbius Strip",
+        "https://mathworld.wolfram.com/MoebiusStrip.html",
+        "莫比乌斯带的面、边界与切割性质"
+      ]
+    ]
+  },
+  {
+    "id": "galton",
+    "title": "释放有偏或无偏的小球",
+    "kind": "随机试验",
+    "goal": "改变每层右转概率，重新投放 500 个小球看分布。",
+    "controls": [
+      {
+        "label": "钉板层数",
+        "min": 4,
+        "max": 14,
+        "value": 10,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "每层右转概率",
+        "min": 0.1,
+        "max": 0.9,
+        "value": 0.5,
+        "step": 0.05,
+        "unit": ""
+      }
+    ],
+    "boundary": "独立伯努利步的二项分布模拟，忽略真实小球碰撞、摩擦与钉板细节。",
+    "sources": [
+      [
+        "Wolfram MathWorld · Galton Board",
+        "https://mathworld.wolfram.com/GaltonBoard.html",
+        "钉板、二项分布与正态近似"
+      ]
+    ]
+  },
+  {
+    "id": "reflection",
+    "title": "把入射角推过临界角",
+    "kind": "计算模型",
+    "goal": "从折射率 1.5 的介质射向另一介质，观察折射光什么时候消失。",
+    "controls": [
+      {
+        "label": "入射角（相对法线）",
+        "min": 0,
+        "max": 85,
+        "value": 35,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "第二介质折射率",
+        "min": 1,
+        "max": 1.5,
+        "value": 1,
+        "step": 0.05,
+        "unit": ""
+      }
+    ],
+    "boundary": "平面界面几何光学，n1=1.5，使用 Snell 定律；不计算光强分配或真实光纤模态。",
+    "sources": [
+      [
+        "OpenStax · 全反射",
+        "https://openstax.org/books/college-physics/pages/25-4-total-internal-reflection",
+        "折射率条件、临界角及光纤"
+      ]
+    ]
+  },
+  {
+    "id": "standing",
+    "title": "让两列反向波叠成驻波",
+    "kind": "计算模型",
+    "goal": "改变振动模态与时间相位，观察节点是否移动。",
+    "controls": [
+      {
+        "label": "模态阶数 n",
+        "min": 1,
+        "max": 6,
+        "value": 3,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "时间相位",
+        "min": 0,
+        "max": 360,
+        "value": 60,
+        "step": 5,
+        "unit": "°"
+      }
+    ],
+    "boundary": "两端固定、理想弦，y=sin(nπx/L)cos(ωt)，无阻尼与色散；归一化位移。",
+    "sources": [
+      [
+        "OpenStax · 驻波与共振",
+        "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance",
+        "驻波叠加、边界及弦振动频率"
+      ]
+    ]
+  },
+  {
+    "id": "eddy",
+    "title": "看速度怎样在磁阻尼下衰减",
+    "kind": "计算模型",
+    "goal": "改变理想阻尼系数与经过时间，比较运动能量减少。",
+    "controls": [
+      {
+        "label": "线性阻尼系数 k/m",
+        "min": 0,
+        "max": 2,
+        "value": 0.5,
+        "step": 0.1,
+        "unit": "s⁻¹"
+      },
+      {
+        "label": "经过时间",
+        "min": 0,
+        "max": 10,
+        "value": 3,
+        "step": 0.2,
+        "unit": "s"
+      }
+    ],
+    "boundary": "v=v0 exp(−kt/m)，v0=10 m/s、m=1 kg 的线性阻尼玩具模型；真实涡流阻力不总与速度线性。",
+    "sources": [
+      [
+        "OpenStax · Eddy Currents",
+        "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
+        "涡流、磁阻尼及切槽实验"
+      ]
+    ]
+  },
+  {
+    "id": "transistor",
+    "title": "用栅压控制一个理想沟道",
+    "kind": "计算模型",
+    "goal": "调整栅压和阈值，观察超过阈值后电流如何改变。",
+    "controls": [
+      {
+        "label": "栅源电压 Vgs",
+        "min": 0,
+        "max": 5,
+        "value": 2.5,
+        "step": 0.1,
+        "unit": "V"
+      },
+      {
+        "label": "阈值电压 Vt",
+        "min": 0.5,
+        "max": 3,
+        "value": 1.5,
+        "step": 0.1,
+        "unit": "V"
+      }
+    ],
+    "boundary": "长沟道 MOS 饱和区平方律玩具模型 I=1×max(Vgs−Vt,0)² mA，假设漏压足够；不是现代芯片的器件模型。",
+    "sources": [
+      [
+        "计算机历史博物馆 · MOS 晶体管",
+        "https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/",
+        "MOS 晶体管的结构背景与发展"
+      ]
+    ]
+  },
+  {
+    "id": "logic",
+    "title": "拨动输入，检查整个真值表",
+    "kind": "计算模型",
+    "goal": "选择逻辑门并切换两个输入，比较实际计算出的输出。",
+    "controls": [
+      {
+        "label": "逻辑门",
+        "min": 0,
+        "max": 3,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "AND 与",
+          "OR 或",
+          "XOR 异或",
+          "NAND 与非"
+        ]
+      },
+      {
+        "label": "输入 A、B",
+        "min": 0,
+        "max": 3,
+        "value": 1,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      }
+    ],
+    "boundary": "理想二值逻辑，不含真实电路的电压范围、延迟与噪声。",
+    "sources": [
+      [
+        "OpenStax · 计算机抽象层次",
+        "https://openstax.org/books/introduction-computer-science/pages/5-2-computer-levels-of-abstraction",
+        "逻辑门与晶体管"
+      ],
+      [
+        "OpenStax · 布尔运算",
+        "https://openstax.org/books/introduction-python-programming/pages/4-3-boolean-operations",
+        "AND、OR、NOT 的真值含义"
+      ]
+    ]
+  },
+  {
+    "id": "binary",
+    "title": "翻转一个比特，看数值怎样改变",
+    "kind": "位操作实验",
+    "goal": "选择一个比特，点击翻转；观察八位无符号整数与位权。",
+    "controls": [
+      {
+        "label": "八位数值",
+        "min": 0,
+        "max": 255,
+        "value": 42,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "要翻转的比特",
+        "min": 0,
+        "max": 7,
+        "value": 0,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "8 位无符号整数的位权，不包含补码、溢出或浮点数表示。",
+    "sources": [
+      [
+        "坎特伯雷大学 CS Field Guide · Numbers",
+        "https://www.csfieldguide.org.nz/en/chapters/data-representation/numbers/",
+        "二进制位置权重、状态数与数值范围"
+      ]
+    ]
+  },
+  {
+    "id": "qr",
+    "title": "真的恢复一组被擦除的编码符号",
+    "kind": "纠错编码实验",
+    "goal": "增加已知位置的擦除，观察冗余符号何时还能恢复信息。",
+    "controls": [
+      {
+        "label": "擦除符号数",
+        "min": 0,
+        "max": 6,
+        "value": 2,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "信息常数项",
+        "min": 1,
+        "max": 200,
+        "value": 42,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "实现 GF(256) 上的 RS(8,4) 评价码与擦除恢复。二维码也使用 Reed–Solomon，但此处不是完整 QR 编解码，且擦除位置已知。",
+    "sources": [
+      [
+        "DENSO WAVE · QR Code 纠错能力",
+        "https://www.qrcode.com/en/about/error_correction.html",
+        "纠错级别、恢复能力及说明"
+      ],
+      [
+        "DENSO WAVE · QR Code 基础",
+        "https://www.qrcode.com/en/about/index.html",
+        "二维码结构与用途"
+      ]
+    ]
+  },
+  {
+    "id": "publickey",
+    "title": "用小整数实际加密与解密",
+    "kind": "模运算实验",
+    "goal": "改变消息与解密指数，检验正确私钥能否恢复消息。",
+    "controls": [
+      {
+        "label": "消息整数",
+        "min": 1,
+        "max": 180,
+        "value": 42,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "尝试的解密指数",
+        "min": 1,
+        "max": 40,
+        "value": 23,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "玩具 RSA：p=11、q=17、n=187、e=7、d=23，c=m^e mod n。数字过小且无填充，绝不能用于真实加密。",
+    "sources": [
+      [
+        "NIST · Public key 定义",
+        "https://csrc.nist.gov/glossary/term/public_key",
+        "公钥、私钥与算法用途"
+      ],
+      [
+        "CS Field Guide · Encryption",
+        "https://www.csfieldguide.org.nz/en/chapters/coding-encryption/",
+        "加密的目的与基本概念"
+      ]
+    ]
+  },
+  {
+    "id": "blackhole",
+    "title": "比较质量与相同半径倍数的轨道",
+    "kind": "计算模型",
+    "goal": "改变黑洞质量和离中心的半径，比较事件视界尺度与弱场圆轨道估计。",
+    "controls": [
+      {
+        "label": "中心质量",
+        "min": 1,
+        "max": 50,
+        "value": 10,
+        "step": 1,
+        "unit": "太阳质量"
+      },
+      {
+        "label": "轨道半径 / 视界半径",
+        "min": 5,
+        "max": 50,
+        "value": 20,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "无自旋 Schwarzschild 半径 Rs≈2.953M km；轨道采用牛顿近似 v/c≈1/√(2r/Rs)，只在较远处定性使用。",
+    "sources": [
+      [
+        "NASA Science · Black Holes",
+        "https://science.nasa.gov/universe/black-holes/",
+        "事件视界、观测与黑洞基础"
+      ]
+    ]
+  },
+  {
+    "id": "pulsar",
+    "title": "让旋转光束扫过视线",
+    "kind": "计算模型",
+    "goal": "改变磁轴倾角和观察方向，比较一个周期中是否出现脉冲。",
+    "controls": [
+      {
+        "label": "磁轴与转轴夹角",
+        "min": 0,
+        "max": 90,
+        "value": 40,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "观察方向与转轴夹角",
+        "min": 0,
+        "max": 180,
+        "value": 40,
+        "step": 1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "两个对称窄锥光束，半开角固定 10°、周期归一化为 1；不模拟辐射机制和真实脉冲形状。",
+    "sources": [
+      [
+        "NASA · Pulsars",
+        "https://www.nasa.gov/universe/stars/neutron-stars/pulsars/",
+        "中子星与灯塔式脉冲机制"
+      ]
+    ]
+  },
+  {
+    "id": "transit",
+    "title": "用行星大小和过境路径改变光变",
+    "kind": "计算模型",
+    "goal": "改变半径比与掠过位置，看遮挡面积怎样变成亮度下降。",
+    "controls": [
+      {
+        "label": "行星 / 恒星半径",
+        "min": 0.02,
+        "max": 0.2,
+        "value": 0.1,
+        "step": 0.01,
+        "unit": ""
+      },
+      {
+        "label": "路径离恒星中心",
+        "min": 0,
+        "max": 1.3,
+        "value": 0.3,
+        "step": 0.05,
+        "unit": "恒星半径"
+      }
+    ],
+    "boundary": "均匀亮度圆盘的精确圆交面积、匀速直线路径；忽略临边昏暗、恒星活动与实际轨道加速度。",
+    "sources": [
+      [
+        "NASA · What’s a transit?",
+        "https://science.nasa.gov/exoplanets/whats-a-transit/",
+        "凌星与亮度变化"
+      ],
+      [
+        "NASA · How We Find and Characterize",
+        "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/",
+        "探测方法与后续表征"
+      ]
+    ]
+  },
+  {
+    "id": "aurora",
+    "title": "跟随带电粒子的螺旋",
+    "kind": "计算模型",
+    "goal": "改变相对磁场与垂直速度，观察回旋半径与磁场方向。",
+    "controls": [
+      {
+        "label": "相对均匀磁场",
+        "min": 1,
+        "max": 5,
+        "value": 2,
+        "step": 0.25,
+        "unit": ""
+      },
+      {
+        "label": "相对垂直速度",
+        "min": 0.5,
+        "max": 4,
+        "value": 2,
+        "step": 0.25,
+        "unit": ""
+      }
+    ],
+    "boundary": "均匀磁场中非相对论回旋 r∝v⊥/B，纵向速度固定；不计算地磁场、粒子沉降与大气发光。",
+    "sources": [
+      [
+        "NASA Science · Auroras",
+        "https://science.nasa.gov/sun/auroras/",
+        "极光与空间天气"
+      ],
+      [
+        "NOAA · Aurora Tutorial",
+        "https://www.spaceweather.gov/content/aurora-tutorial",
+        "粒子、大气发光与颜色"
+      ]
+    ]
+  },
+  {
+    "id": "gecko",
+    "title": "接触多一点会怎样",
+    "kind": "计算模型",
+    "goal": "保持单个接触单元受力相同，比较并联接触单元的合力。",
+    "controls": [
+      {
+        "label": "有效接触单元",
+        "min": 1,
+        "max": 100,
+        "value": 50,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "每单元理想作用力",
+        "min": 1,
+        "max": 10,
+        "value": 3,
+        "step": 1,
+        "unit": "任意单位"
+      }
+    ],
+    "boundary": "F=Nf 是独立并联合力示意；任意单位不对应壁虎真实黏附力，忽略表面、剥离角与接触耦合。",
+    "sources": [
+      [
+        "NIST · Gecko Feet",
+        "https://www.nist.gov/news-events/news/2022/07/gecko-feet-are-coated-ultra-thin-layer-lipids-help-them-stay-sticky",
+        "趾垫刚毛、脂质与黏附研究"
+      ]
+    ]
+  },
+  {
+    "id": "lotus",
+    "title": "比较同体积水滴的形状",
+    "kind": "计算模型",
+    "goal": "改变接触角，比较同样截面积的水滴如何接触表面。",
+    "controls": [
+      {
+        "label": "接触角",
+        "min": 30,
+        "max": 160,
+        "value": 135,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "水滴截面积",
+        "min": 500,
+        "max": 4000,
+        "value": 2000,
+        "step": 100,
+        "unit": "像素²"
+      }
+    ],
+    "boundary": "二维圆弓形截面积守恒示意，不计算三维滴体积、滚动角或自清洁效率。",
+    "sources": [
+      [
+        "University of Bonn · Lotus Effect",
+        "https://www.lotus-salvinia.de/",
+        "荷叶效应与仿生表面研究"
+      ]
+    ]
+  },
+  {
+    "id": "morpho",
+    "title": "改变微结构间距和观察角",
+    "kind": "计算模型",
+    "goal": "观察简化干涉条件下反射峰如何移动。",
+    "controls": [
+      {
+        "label": "光程层间距 d",
+        "min": 150,
+        "max": 300,
+        "value": 210,
+        "step": 5,
+        "unit": "nm"
+      },
+      {
+        "label": "介质内角度 θ",
+        "min": 0,
+        "max": 60,
+        "value": 0,
+        "step": 1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "使用一阶条件 λ=2nd cosθ、固定 n=1.33 的平面薄层模型；不是蝶鳞真实多层散射计算。",
+    "sources": [
+      [
+        "英国自然历史博物馆 · Butterfly wings",
+        "https://www.nhm.ac.uk/discover/butterfly-wings-science-behind-the-colour.html",
+        "翅鳞、色素与结构色"
+      ]
+    ]
+  },
+  {
+    "id": "bat",
+    "title": "用声速换算回声距离",
+    "kind": "计算模型",
+    "goal": "调节往返时间和空气声速，计算目标距离。",
+    "controls": [
+      {
+        "label": "回声往返时间",
+        "min": 2,
+        "max": 100,
+        "value": 30,
+        "step": 1,
+        "unit": "ms"
+      },
+      {
+        "label": "声速",
+        "min": 320,
+        "max": 360,
+        "value": 343,
+        "step": 1,
+        "unit": "m/s"
+      }
+    ],
+    "boundary": "直线路径、恒定声速、一次反射的测距模型；不包含蝙蝠的神经编码与复杂回声。",
+    "sources": [
+      [
+        "英国自然历史博物馆 · Bats in flight",
+        "https://www.nhm.ac.uk/take-part/identify-nature/bats-in-flight-id-guide.html",
+        "蝙蝠的声音、回声定位与物种差异"
+      ]
+    ]
+  },
+  {
+    "id": "eel",
+    "title": "把电池单元串联和并联",
+    "kind": "电路结构类比",
+    "goal": "比较串联提高电压与并联增加理想供电能力的区别。",
+    "controls": [
+      {
+        "label": "每串单元数",
+        "min": 1,
+        "max": 12,
+        "value": 6,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "并联支路数",
+        "min": 1,
+        "max": 8,
+        "value": 3,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "每单元设为 1 个任意电压单位；理想电池连接类比，不代表电鳗生理电压或电流。",
+    "sources": [
+      [
+        "OpenStax · Biology 2e",
+        "https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells",
+        "膜电位、离子梯度与电信号的基础"
+      ],
+      [
+        "研究论文 · Electric eel organs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5498108/",
+        "产电细胞的离子通道、串并联及电器官比较"
+      ]
+    ]
+  },
+  {
+    "id": "bee",
+    "title": "把太阳方向换成舞蹈方向",
+    "kind": "计算模型",
+    "goal": "改变目标与太阳的方位，观察相对方向而非绝对北向。",
+    "controls": [
+      {
+        "label": "目标方位",
+        "min": 0,
+        "max": 359,
+        "value": 110,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "太阳方位",
+        "min": 0,
+        "max": 359,
+        "value": 40,
+        "step": 1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "平面角度换算示意；不预测真实舞蹈时长、距离编码或蜂群决策。",
+    "sources": [
+      [
+        "Smithsonian · What’s a waggle dance",
+        "https://www.si.edu/object/whats-waggle-dance-and-why-do-honey-bees-do-it%3Ayt_LU_KD1enR3Q",
+        "蜜蜂舞蹈传递食源信息"
+      ]
+    ]
+  },
+  {
+    "id": "mycorrhiza",
+    "title": "查看交换双方各缺什么",
+    "kind": "生态资源示意",
+    "goal": "分别调节植物提供的碳资源与真菌提供的矿质资源。",
+    "controls": [
+      {
+        "label": "植物可提供的碳",
+        "min": 0,
+        "max": 10,
+        "value": 6,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "真菌可提供的矿质",
+        "min": 0,
+        "max": 10,
+        "value": 4,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "离散资源交换示意，不给出真实交换比或收益；不表示每种关系都互利、资源总能自由共享。",
+    "sources": [
+      [
+        "OpenStax · Biology 2e",
+        "https://openstax.org/books/biology-2e/pages/24-3-ecology-of-fungi",
+        "菌根共生、真菌生态与资源交换"
+      ]
+    ]
+  },
+  {
+    "id": "coral",
+    "title": "区分受压、白化与死亡",
+    "kind": "生态状态示意",
+    "goal": "切换共生藻状态和珊瑚组织状态，观察白色外观不能单独判断生死。",
+    "controls": [
+      {
+        "label": "共生藻保留",
+        "min": 0,
+        "max": 100,
+        "value": 80,
+        "step": 5,
+        "unit": "%示意"
+      },
+      {
+        "label": "组织状态",
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "仍有活组织",
+          "无活组织"
+        ]
+      }
+    ],
+    "boundary": "状态组合示意，不模拟温度阈值、白化速度、复原概率；没有提供珊瑚养护建议。",
+    "sources": [
+      [
+        "NOAA · Coral bleaching",
+        "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+        "白化机制、共生关系及存活风险"
+      ]
+    ]
+  },
+  {
+    "id": "vent",
+    "title": "沿着化学能追踪食物链",
+    "kind": "生态能量示意",
+    "goal": "改变可用电子供体与受体的份数，寻找化能过程的限制。",
+    "controls": [
+      {
+        "label": "电子供体示意份数",
+        "min": 0,
+        "max": 12,
+        "value": 8,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "电子受体示意份数",
+        "min": 0,
+        "max": 12,
+        "value": 5,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "供体与受体的 1:1 配对仅作教学；不代替真实反应计量、自由能或热液群落生物量计算。",
+    "sources": [
+      [
+        "WHOI · Life at vents and seeps",
+        "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/ecosystems/life-at-vents-seeps/",
+        "化能合成及喷口生态系统"
+      ]
+    ]
+  },
+  {
+    "id": "stomata",
+    "title": "开大气孔会交换什么",
+    "kind": "计算模型",
+    "goal": "改变孔隙开度与水汽梯度，比较扩散交换与失水趋势。",
+    "controls": [
+      {
+        "label": "气孔相对开度",
+        "min": 0,
+        "max": 100,
+        "value": 50,
+        "step": 1,
+        "unit": "%"
+      },
+      {
+        "label": "水汽浓度差",
+        "min": 0,
+        "max": 100,
+        "value": 60,
+        "step": 1,
+        "unit": "%示意"
+      }
+    ],
+    "boundary": "固定其余因素、通量正比于开度×浓度差的扩散类比；不是植物实际蒸腾率预测。",
+    "sources": [
+      [
+        "OpenStax · Biology 2e",
+        "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants",
+        "气孔、保卫细胞与蒸腾"
+      ]
+    ]
+  },
+  {
+    "id": "dna",
+    "title": "给互补配对改变一个碱基",
+    "kind": "计算模型",
+    "goal": "改变位置与字母，观察另一条链的互补碱基如何对应。",
+    "controls": [
+      {
+        "label": "要修改的位置",
+        "min": 1,
+        "max": 12,
+        "value": 4,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "替换碱基",
+        "min": 0,
+        "max": 3,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "A",
+          "T",
+          "G",
+          "C"
+        ]
+      }
+    ],
+    "boundary": "只演示双链互补配对，不模拟转录、蛋白质表达或突变的生物学后果。",
+    "sources": [
+      [
+        "OpenStax · Biology 2e",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing",
+        "DNA 结构、互补配对与序列"
+      ]
+    ]
+  },
+  {
+    "id": "selection",
+    "title": "让两种性状经历不同繁殖率",
+    "kind": "计算模型",
+    "goal": "调整两类个体的相对繁殖率，推进离散世代。",
+    "controls": [
+      {
+        "label": "A 类相对繁殖率",
+        "min": 0.2,
+        "max": 2,
+        "value": 1.2,
+        "step": 0.05,
+        "unit": ""
+      },
+      {
+        "label": "经过的世代",
+        "min": 0,
+        "max": 30,
+        "value": 10,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "确定性两类型选择模型，初始比例各半，B 率为 1；忽略漂变、突变、迁移与复杂性状。",
+    "sources": [
+      [
+        "OpenStax · Biology 2e",
+        "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution",
+        "自然选择、适合度与适应性演化"
+      ]
+    ]
+  },
+  {
+    "id": "waterwheel",
+    "title": "把落差与流量换算成功率",
+    "kind": "计算模型",
+    "goal": "改变水流和落差，比较理论水功率与固定效率后的输出。",
+    "controls": [
+      {
+        "label": "流量",
+        "min": 1,
+        "max": 100,
+        "value": 30,
+        "step": 1,
+        "unit": "L/s"
+      },
+      {
+        "label": "落差",
+        "min": 0.5,
+        "max": 10,
+        "value": 3,
+        "step": 0.1,
+        "unit": "m"
+      }
+    ],
+    "boundary": "P=ρgQH，水密度 1000 kg/m³、g=9.81 m/s²；演示效率固定 60%，不模拟轮片与水流。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy",
+        "能量守恒与机械功"
+      ]
+    ]
+  },
+  {
+    "id": "escapement",
+    "title": "观察连续驱动怎样变成逐齿释放",
+    "kind": "机械步进示意",
+    "goal": "改变摆动周期与齿数，推进一个周期所释放的齿。",
+    "controls": [
+      {
+        "label": "推进周期数",
+        "min": 0,
+        "max": 12,
+        "value": 3,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "轮齿数",
+        "min": 12,
+        "max": 40,
+        "value": 20,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "假设每周期释放一齿的运动示意；真实擒纵机构可能每半周期释放一次，且有复杂能量交换。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum",
+        "单摆周期与近似条件"
+      ]
+    ]
+  },
+  {
+    "id": "watt",
+    "title": "比较每轮都重热与保持热缸",
+    "kind": "计算模型",
+    "goal": "改变循环次数和缸体热容量，比较额外重热的累计热量。",
+    "controls": [
+      {
+        "label": "循环次数",
+        "min": 1,
+        "max": 20,
+        "value": 10,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "缸体等效热容量",
+        "min": 1,
+        "max": 20,
+        "value": 6,
+        "step": 1,
+        "unit": "kJ/K"
+      }
+    ],
+    "boundary": "固定冷热差 70 K，Q=CΔT；理想独立冷凝器消去的仅是本模型的缸体重热项，不给出真实蒸汽机效率。",
+    "sources": [
+      [
+        "Science Museum · Separate condenser",
+        "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/",
+        "瓦特独立冷凝器与反复冷却的损耗"
+      ]
+    ]
+  },
+  {
+    "id": "stirling",
+    "title": "把温差画成理想循环的面积",
+    "kind": "计算模型",
+    "goal": "改变热端温度和压缩比，观察可逆理想斯特林循环净功。",
+    "controls": [
+      {
+        "label": "热端温度",
+        "min": 350,
+        "max": 900,
+        "value": 600,
+        "step": 10,
+        "unit": "K"
+      },
+      {
+        "label": "体积比 Vmax/Vmin",
+        "min": 1.1,
+        "max": 5,
+        "value": 2,
+        "step": 0.1,
+        "unit": ""
+      }
+    ],
+    "boundary": "1 mol 理想气体、冷端 300 K、完美再生，W=nR(Th−Tc)ln(r)，不是实际发动机输出。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency",
+        "热机、热源与冷端"
+      ],
+      [
+        "Science Museum Group · Stirling engine",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co61993/stirlings-hot-air-engine-c-1816",
+        "热空气发动机、热端冷端与循环"
+      ]
+    ]
+  },
+  {
+    "id": "sundial",
+    "title": "转动太阳，追踪影子",
+    "kind": "计算模型",
+    "goal": "改变太阳高度和方位，用垂直杆观察影长和方向。",
+    "controls": [
+      {
+        "label": "太阳高度",
+        "min": 10,
+        "max": 85,
+        "value": 40,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "太阳方位",
+        "min": 0,
+        "max": 359,
+        "value": 120,
+        "step": 1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "1 m 垂直杆在水平地面的几何投影；这不是完整赤道式或水平式日晷的时刻校准。",
+    "sources": [
+      [
+        "Royal Museums Greenwich · Sundial",
+        "https://www.rmg.co.uk/stories/time/sundials",
+        "日晷与太阳时"
+      ],
+      [
+        "British Sundial Society · How sundials work",
+        "https://sundialsoc.org.uk/all-about-sundials/how-sundials-work/",
+        "日晷安装、太阳时与几何"
+      ]
+    ]
+  },
+  {
+    "id": "sextant",
+    "title": "让双重反射放大转镜角度",
+    "kind": "计算模型",
+    "goal": "调整可动镜转角，观察视线改变角约为其两倍。",
+    "controls": [
+      {
+        "label": "可动镜转角",
+        "min": 0,
+        "max": 60,
+        "value": 20,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "仪器示意朝向",
+        "min": -30,
+        "max": 30,
+        "value": 0,
+        "step": 1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "双反射平面几何示意；不包含大气折射、地平线高度或实际六分仪误差校正。",
+    "sources": [
+      [
+        "Royal Museums Greenwich · Sextant collection",
+        "https://www.rmg.co.uk/collections/objects/rmgc-object-43368",
+        "馆藏六分仪与航海角度测量"
+      ]
+    ]
+  },
+  {
+    "id": "aqueduct",
+    "title": "让水道坡度和阻力竞争",
+    "kind": "计算模型",
+    "goal": "改变坡度与水力半径，按给定粗糙度计算理想均匀明渠速度。",
+    "controls": [
+      {
+        "label": "坡度",
+        "min": 0.1,
+        "max": 5,
+        "value": 1,
+        "step": 0.1,
+        "unit": "‰"
+      },
+      {
+        "label": "水力半径",
+        "min": 0.1,
+        "max": 1,
+        "value": 0.4,
+        "step": 0.05,
+        "unit": "m"
+      }
+    ],
+    "boundary": "曼宁式 v=(1/n)R^(2/3)S^(1/2)，n 固定 0.015；均匀明渠近似，不用于实际设计。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/12-2-bernoullis-equation",
+        "流体压强、速度与高度的能量关系"
+      ]
+    ]
+  },
+  {
+    "id": "bridge",
+    "title": "让悬索更平或更垂",
+    "kind": "计算模型",
+    "goal": "改变垂度与均布荷载，比较支撑同一跨度需要的水平拉力。",
+    "controls": [
+      {
+        "label": "中点垂度",
+        "min": 2,
+        "max": 20,
+        "value": 10,
+        "step": 0.5,
+        "unit": "m"
+      },
+      {
+        "label": "桥面均布荷载",
+        "min": 1,
+        "max": 10,
+        "value": 4,
+        "step": 0.5,
+        "unit": "kN/m"
+      }
+    ],
+    "boundary": "跨度 L=100 m、抛物线索与水平投影均布荷载，H=wL²/(8f)；不是完整结构安全分析。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium",
+        "受力、力矩与结构平衡"
+      ]
+    ]
+  },
+  {
+    "id": "telescope",
+    "title": "分别改变集光与角分辨能力",
+    "kind": "计算模型",
+    "goal": "改变口径与波长，计算衍射极限，并比较相对集光面积。",
+    "controls": [
+      {
+        "label": "望远镜口径",
+        "min": 20,
+        "max": 300,
+        "value": 100,
+        "step": 10,
+        "unit": "mm"
+      },
+      {
+        "label": "观察波长",
+        "min": 400,
+        "max": 750,
+        "value": 550,
+        "step": 10,
+        "unit": "nm"
+      }
+    ],
+    "boundary": "圆孔 Rayleigh 判据 θ=1.22λ/D；忽略大气视宁度、像差、探测器和遮挡。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/26-5-telescopes",
+        "折射望远镜成像与放大"
+      ]
+    ]
+  },
+  {
+    "id": "microscope",
+    "title": "把两个点靠近分辨极限",
+    "kind": "计算模型",
+    "goal": "改变数值孔径和波长，计算两个点能否在理想条件下分辨。",
+    "controls": [
+      {
+        "label": "数值孔径 NA",
+        "min": 0.1,
+        "max": 1.4,
+        "value": 0.65,
+        "step": 0.05,
+        "unit": ""
+      },
+      {
+        "label": "波长",
+        "min": 400,
+        "max": 700,
+        "value": 550,
+        "step": 10,
+        "unit": "nm"
+      }
+    ],
+    "boundary": "使用 d=0.61λ/NA；圆孔衍射近似，不含样品散射、荧光与实际成像算法。",
+    "sources": [
+      [
+        "OpenStax · Properties of light",
+        "https://openstax.org/books/microbiology/pages/2-1-the-properties-of-light",
+        "波长、数值孔径与分辨率"
+      ]
+    ]
+  },
+  {
+    "id": "cyanotype",
+    "title": "移动遮片，让同一张纸得到不同曝光",
+    "kind": "曝光过程示意",
+    "goal": "改变遮片位置和曝光份数，看空间遮挡如何留下图案。",
+    "controls": [
+      {
+        "label": "遮片横向位置",
+        "min": 0,
+        "max": 8,
+        "value": 4,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "相对曝光份数",
+        "min": 0,
+        "max": 10,
+        "value": 5,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "固定透射掩膜与相对曝光示意，不预测真实配方、紫外剂量、显色浓度或安全操作。",
+    "sources": [
+      [
+        "Science and Media Museum · Cyanotype",
+        "https://blog.scienceandmediamuseum.org.uk/introduction-cyanotype-process/",
+        "铁盐蓝晒、历史与接触印相"
+      ]
+    ]
+  },
+  {
+    "id": "fibonacci",
+    "title": "逐项生成数列并比较比值",
+    "kind": "计算模型",
+    "goal": "改变种子和项数，观察递推结果与相邻项比。",
+    "controls": [
+      {
+        "label": "首两项共同种子",
+        "min": 1,
+        "max": 4,
+        "value": 1,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "递推项数",
+        "min": 3,
+        "max": 16,
+        "value": 10,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "离散递推 F(n)=F(n−1)+F(n−2)；种子一起倍增不改变相邻项比，不用于预测生物繁殖。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 斐波那契数",
+        "https://mathworld.wolfram.com/FibonacciNumber.html",
+        "斐波那契数的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "sieve",
+    "title": "亲手推进埃拉托色尼筛",
+    "kind": "逐步算法",
+    "goal": "选定筛数上限，推进用 2、3、5、7 的倍数划掉合数。",
+    "controls": [
+      {
+        "label": "筛数上限",
+        "min": 20,
+        "max": 100,
+        "value": 60,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "已执行步骤",
+        "min": 0,
+        "max": 4,
+        "value": 1,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "仅筛到 100；2、3、5、7 已覆盖不超过 100 的合数。没有被筛掉在中间步骤不等于已经证明是素数。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 埃拉托斯特尼筛法",
+        "https://mathworld.wolfram.com/SieveofEratosthenes.html",
+        "埃拉托斯特尼筛法的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "hotel",
+    "title": "重新安排已住满的房间",
+    "kind": "映射操作",
+    "goal": "改变新客安排方式，查看老住客的房号映射。",
+    "controls": [
+      {
+        "label": "安排模式",
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "新增有限位客人",
+          "新增可数无限位客人"
+        ]
+      },
+      {
+        "label": "新增人数 / 显示前几位",
+        "min": 1,
+        "max": 12,
+        "value": 4,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "只显示映射的有限前缀；无限旅馆结论依赖整个自然数集合，不能由有限图本身证明。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 希尔伯特旅馆",
+        "https://mathworld.wolfram.com/HilbertHotel.html",
+        "希尔伯特旅馆的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "montecarlo",
+    "title": "撒点估算圆周率",
+    "kind": "随机试验",
+    "goal": "改变投点数和随机样本，比较面积比例与 π 的估计。",
+    "controls": [
+      {
+        "label": "投点数",
+        "min": 100,
+        "max": 4000,
+        "value": 1000,
+        "step": 100,
+        "unit": ""
+      },
+      {
+        "label": "显示倍率",
+        "min": 1,
+        "max": 2,
+        "value": 1,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "点在单位正方形独立均匀采样，统计四分之一单位圆；有限样本有随机误差。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 蒙特卡洛方法",
+        "https://mathworld.wolfram.com/MonteCarloMethod.html",
+        "蒙特卡洛方法的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "buffon",
+    "title": "把针随机投到平行线上",
+    "kind": "随机试验",
+    "goal": "改变针长与线距之比，统计交线次数并反推 π。",
+    "controls": [
+      {
+        "label": "针长 / 线距",
+        "min": 0.1,
+        "max": 1,
+        "value": 0.7,
+        "step": 0.05,
+        "unit": ""
+      },
+      {
+        "label": "投针次数",
+        "min": 100,
+        "max": 3000,
+        "value": 1000,
+        "step": 100,
+        "unit": ""
+      }
+    ],
+    "boundary": "短针条件 l≤d；针中心相对线距与方向独立均匀分布。估计式 π≈2lN/(dC)，C=0 时无估计。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 布丰投针问题",
+        "https://mathworld.wolfram.com/BuffonsNeedleProblem.html",
+        "布丰投针问题的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "bayes",
+    "title": "亲手调整基准率",
+    "kind": "计算模型",
+    "goal": "改变事件基准率与误报率，查看阳性结果中真实事件的比例。",
+    "controls": [
+      {
+        "label": "事件基准率",
+        "min": 0.1,
+        "max": 30,
+        "value": 1,
+        "step": 0.1,
+        "unit": "%"
+      },
+      {
+        "label": "无事件时误报率",
+        "min": 0.1,
+        "max": 20,
+        "value": 5,
+        "step": 0.1,
+        "unit": "%"
+      }
+    ],
+    "boundary": "固定检出率 90%，用贝叶斯公式计算抽象警报；不是医疗、金融或实际风险判定工具。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 贝叶斯定理",
+        "https://mathworld.wolfram.com/BayesTheorem.html",
+        "贝叶斯定理的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "simpson",
+    "title": "改变两组在简单任务里的占比",
+    "kind": "计算模型",
+    "goal": "固定每组在两种难度下的成功率，只改变样本混合权重。",
+    "controls": [
+      {
+        "label": "A 组简单任务占比",
+        "min": 0,
+        "max": 100,
+        "value": 10,
+        "step": 1,
+        "unit": "%"
+      },
+      {
+        "label": "B 组简单任务占比",
+        "min": 0,
+        "max": 100,
+        "value": 90,
+        "step": 1,
+        "unit": "%"
+      }
+    ],
+    "boundary": "人为构造数据：A 的简单/困难成功率为 90%/40%，B 为 80%/30%；不赋予真实因果解释。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 辛普森悖论",
+        "https://mathworld.wolfram.com/SimpsonsParadox.html",
+        "辛普森悖论的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "benford",
+    "title": "比较对数均匀与线性均匀的首位数",
+    "kind": "随机试验",
+    "goal": "改变采样机制，统计数字 1 到 9 的首位频数。",
+    "controls": [
+      {
+        "label": "数值采样机制",
+        "min": 0,
+        "max": 1,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "10 的对数均匀取样",
+          "1 到 1000 线性均匀"
+        ]
+      },
+      {
+        "label": "样本数",
+        "min": 100,
+        "max": 4000,
+        "value": 2000,
+        "step": 100,
+        "unit": ""
+      }
+    ],
+    "boundary": "仅比较两个人造分布；并非所有数据都服从本福特定律，也不能仅凭偏离判断造假。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 本福特定律",
+        "https://mathworld.wolfram.com/BenfordsLaw.html",
+        "本福特定律的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "euler",
+    "title": "移动一条桥，检查奇度顶点",
+    "kind": "计算模型",
+    "goal": "改变示意图中的一条连接，观察每个顶点的度与一笔走边条件。",
+    "controls": [
+      {
+        "label": "附加桥的起点",
+        "min": 0,
+        "max": 3,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "label": "附加桥的终点",
+        "min": 0,
+        "max": 3,
+        "value": 2,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "boundary": "四顶点连通多重图，基础边为 AB、AB、AC、AC、AD、BD、CD；加边后检查欧拉迹，不复原历史地图几何。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 柯尼斯堡七桥问题",
+        "https://mathworld.wolfram.com/KoenigsbergBridgeProblem.html",
+        "柯尼斯堡七桥问题的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "sphere",
+    "title": "在球面上改变一个三角形",
+    "kind": "计算模型",
+    "goal": "固定北极与赤道两点，改变赤道两点的经度差。",
+    "controls": [
+      {
+        "label": "经度差",
+        "min": 10,
+        "max": 170,
+        "value": 90,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "球半径",
+        "min": 1,
+        "max": 5,
+        "value": 1,
+        "step": 0.5,
+        "unit": "相对单位"
+      }
+    ],
+    "boundary": "三角形边沿大圆：北极、赤道两点，两个赤道角为 90°；面积=球面角超额×R²。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 球面三角形",
+        "https://mathworld.wolfram.com/SphericalTriangle.html",
+        "球面三角形的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "pythagoras",
+    "title": "给三边分别搭一个正方形",
+    "kind": "计算模型",
+    "goal": "改变两条直角边，比较面积和与斜边正方形面积。",
+    "controls": [
+      {
+        "label": "直角边 a",
+        "min": 1,
+        "max": 10,
+        "value": 3,
+        "step": 0.5,
+        "unit": ""
+      },
+      {
+        "label": "直角边 b",
+        "min": 1,
+        "max": 10,
+        "value": 4,
+        "step": 0.5,
+        "unit": ""
+      }
+    ],
+    "boundary": "欧氏平面直角三角形；不把非直角三角形套入勾股关系。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 勾股数",
+        "https://mathworld.wolfram.com/PythagoreanTriple.html",
+        "勾股数的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "penrose",
+    "title": "逐轮替换长短单元",
+    "kind": "替代规则实验",
+    "goal": "把 L 替换为 LS、S 替换为 L，观察非周期结构的一个一维亲戚。",
+    "controls": [
+      {
+        "label": "替换轮数",
+        "min": 0,
+        "max": 8,
+        "value": 4,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "长短长度比",
+        "min": 1,
+        "max": 2,
+        "value": 1.618,
+        "step": 0.001,
+        "unit": ""
+      }
+    ],
+    "boundary": "这是 Fibonacci 一维替代序列，不是二维彭罗斯平铺；长度比可比较黄金比例，但有限前缀不能证明非周期性。",
+    "sources": [
+      [
+        "Wolfram MathWorld · 彭罗斯铺砖",
+        "https://mathworld.wolfram.com/PenroseTiles.html",
+        "彭罗斯铺砖的定义、条件与推导"
+      ]
+    ]
+  },
+  {
+    "id": "rainbow",
+    "title": "寻找一阶内反射的偏折角",
+    "kind": "计算模型",
+    "goal": "改变入射角与波长，看简化水滴几何里的出射方向。",
+    "controls": [
+      {
+        "label": "入射角",
+        "min": 20,
+        "max": 80,
+        "value": 59,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "波长",
+        "min": 400,
+        "max": 700,
+        "value": 550,
+        "step": 10,
+        "unit": "nm"
+      }
+    ],
+    "boundary": "球形水滴、一阶内反射；用示意 Cauchy 折射率 n=1.32+0.003/(λ/1000)²，仅定性展示色散，不预测真实虹强度。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms",
+        "水滴折射、色散与彩虹"
+      ]
+    ]
+  },
+  {
+    "id": "polarization",
+    "title": "转动两个偏振方向",
+    "kind": "计算模型",
+    "goal": "改变两方向夹角和入射强度，比较通过第二片的理想光强。",
+    "controls": [
+      {
+        "label": "两偏振方向夹角",
+        "min": 0,
+        "max": 180,
+        "value": 45,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "进入第二片的光强",
+        "min": 10,
+        "max": 100,
+        "value": 100,
+        "step": 5,
+        "unit": "%"
+      }
+    ],
+    "boundary": "已线偏振的入射光通过理想分析器，I=I0 cos²θ；未偏振光通过第一片的损失不在本模型中。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/27-8-polarization",
+        "偏振、马吕斯定律与应用"
+      ]
+    ]
+  },
+  {
+    "id": "diffraction",
+    "title": "把狭缝收窄，光斑会怎样",
+    "kind": "计算模型",
+    "goal": "改变缝宽与波长，观察单缝衍射主峰宽度。",
+    "controls": [
+      {
+        "label": "缝宽",
+        "min": 20,
+        "max": 200,
+        "value": 80,
+        "step": 5,
+        "unit": "μm"
+      },
+      {
+        "label": "波长",
+        "min": 400,
+        "max": 700,
+        "value": 550,
+        "step": 10,
+        "unit": "nm"
+      }
+    ],
+    "boundary": "远场单缝 I=(sinβ/β)²，β=πa sinθ/λ；角度较小的屏幕坐标近似，屏距固定 1 m。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/27-5-single-slit-diffraction",
+        "远场单缝衍射与暗纹条件"
+      ]
+    ]
+  },
+  {
+    "id": "interference",
+    "title": "调节两条路的光程差",
+    "kind": "计算模型",
+    "goal": "改变条纹间距和相位，观察屏幕明暗分布的移动。",
+    "controls": [
+      {
+        "label": "双缝间距",
+        "min": 0.1,
+        "max": 1,
+        "value": 0.3,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "label": "两路额外相位差",
+        "min": 0,
+        "max": 360,
+        "value": 0,
+        "step": 5,
+        "unit": "°"
+      }
+    ],
+    "boundary": "λ=550 nm、屏距 1 m 的理想双缝小角度模型；忽略有限缝宽包络与不相干性。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/27-3-youngs-double-slit-experiment",
+        "杨氏双缝干涉与条纹间距"
+      ]
+    ]
+  },
+  {
+    "id": "resonance",
+    "title": "扫过驱动频率",
+    "kind": "计算模型",
+    "goal": "改变频率比和阻尼，比较受迫振动的稳态振幅。",
+    "controls": [
+      {
+        "label": "驱动 / 固有频率",
+        "min": 0.1,
+        "max": 2,
+        "value": 1,
+        "step": 0.02,
+        "unit": ""
+      },
+      {
+        "label": "阻尼比 ζ",
+        "min": 0.05,
+        "max": 0.8,
+        "value": 0.15,
+        "step": 0.05,
+        "unit": ""
+      }
+    ],
+    "boundary": "线性受迫振子，归一化幅值 1/√[(1−r²)²+(2ζr)²]；不是无阻尼无限增长的瞬态解。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/16-8-forced-oscillations-and-resonance",
+        "受迫振动、共振与阻尼"
+      ]
+    ]
+  },
+  {
+    "id": "doppler",
+    "title": "让声源朝向或远离观察者",
+    "kind": "计算模型",
+    "goal": "改变声源速度和发射频率，观察接收到的频率。",
+    "controls": [
+      {
+        "label": "声源接近速度",
+        "min": -100,
+        "max": 100,
+        "value": 30,
+        "step": 5,
+        "unit": "m/s"
+      },
+      {
+        "label": "声源频率",
+        "min": 200,
+        "max": 1000,
+        "value": 500,
+        "step": 20,
+        "unit": "Hz"
+      }
+    ],
+    "boundary": "静止观察者、静止介质、声速 343 m/s，f′=f c/(c−vs)，正速度表示接近；不含超声速与相对论。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms",
+        "声学多普勒效应与适用条件"
+      ]
+    ]
+  },
+  {
+    "id": "venturi",
+    "title": "把同一流量挤进较细管段",
+    "kind": "计算模型",
+    "goal": "改变细管面积与流量，计算理想速度与压强差。",
+    "controls": [
+      {
+        "label": "细管截面积",
+        "min": 1,
+        "max": 8,
+        "value": 3,
+        "step": 0.5,
+        "unit": "cm²"
+      },
+      {
+        "label": "体积流量",
+        "min": 0.1,
+        "max": 1,
+        "value": 0.4,
+        "step": 0.05,
+        "unit": "L/s"
+      }
+    ],
+    "boundary": "水平、不可压、无黏流，粗管面积 10 cm²，Δp=ρ(v2²−v1²)/2；不计算真实损失或气蚀。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/12-2-bernoullis-equation",
+        "连续性、伯努利方程及文丘里管"
+      ]
+    ]
+  },
+  {
+    "id": "brownian",
+    "title": "运行不同步数的随机游走",
+    "kind": "随机试验",
+    "goal": "改变步长与步数，对比单条轨迹和均方位移尺度。",
+    "controls": [
+      {
+        "label": "每步长度",
+        "min": 1,
+        "max": 5,
+        "value": 2,
+        "step": 0.5,
+        "unit": "任意单位"
+      },
+      {
+        "label": "步数",
+        "min": 20,
+        "max": 1000,
+        "value": 250,
+        "step": 20,
+        "unit": ""
+      }
+    ],
+    "boundary": "二维独立等长、随机方向游走；不是逐分子碰撞模拟，单条轨迹不等于统计平均。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/13-1-temperature",
+        "原子热运动与布朗运动的基础"
+      ]
+    ]
+  },
+  {
+    "id": "surface",
+    "title": "给水面增加面积要付多少能量",
+    "kind": "计算模型",
+    "goal": "调节表面张力与新增面积，计算准静态新增界面的能量。",
+    "controls": [
+      {
+        "label": "表面张力 γ",
+        "min": 20,
+        "max": 80,
+        "value": 72,
+        "step": 1,
+        "unit": "mN/m"
+      },
+      {
+        "label": "新增表面积",
+        "min": 1,
+        "max": 30,
+        "value": 10,
+        "step": 1,
+        "unit": "cm²"
+      }
+    ],
+    "boundary": "ΔE=γΔA，单个液体—气体界面、固定 γ；不包含润湿接触线、重力或薄膜双面。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action",
+        "表面张力、润湿与毛细现象"
+      ]
+    ]
+  },
+  {
+    "id": "buoyancy",
+    "title": "改变体积，看看平均密度",
+    "kind": "计算模型",
+    "goal": "保持质量或体积中的另一项不变，比较排水能力与重量。",
+    "controls": [
+      {
+        "label": "物体总质量",
+        "min": 1,
+        "max": 100,
+        "value": 40,
+        "step": 1,
+        "unit": "kg"
+      },
+      {
+        "label": "外形排水体积",
+        "min": 0.01,
+        "max": 0.2,
+        "value": 0.06,
+        "step": 0.005,
+        "unit": "m³"
+      }
+    ],
+    "boundary": "水密度 1000 kg/m³、g=9.81；比较完全浸没时最大静浮力，不模拟稳定性、进水或波浪。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle",
+        "阿基米德原理与漂浮平衡"
+      ]
+    ]
+  },
+  {
+    "id": "meissner",
+    "title": "跨过理想超导转变点",
+    "kind": "理想场结构示意",
+    "goal": "比较转变上下的理想体内场，区分排磁与普通无电阻想象。",
+    "controls": [
+      {
+        "label": "温度 / 临界温度",
+        "min": 0.5,
+        "max": 1.5,
+        "value": 0.8,
+        "step": 0.02,
+        "unit": ""
+      },
+      {
+        "label": "外加场（示意）",
+        "min": 1,
+        "max": 5,
+        "value": 3,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "理想完全迈斯纳态、远低于临界场且忽略穿透深度；不包含二类超导涡旋与钉扎，不预测稳定悬浮。",
+    "sources": [
+      [
+        "OpenStax · Superconductors",
+        "https://openstax.org/books/university-physics-volume-3/pages/9-8-superconductivity",
+        "超导、迈斯纳效应与临界条件"
+      ],
+      [
+        "University of Maryland · Superconductors",
+        "https://quantumatlas.umd.edu/entry/superconductors/",
+        "迈斯纳效应与磁通钉扎"
+      ]
+    ]
+  },
+  {
+    "id": "entropy",
+    "title": "让热量在两个热库间转移",
+    "kind": "计算模型",
+    "goal": "改变热端温度与转移方向，核算总熵变的符号。",
+    "controls": [
+      {
+        "label": "热端温度",
+        "min": 310,
+        "max": 700,
+        "value": 400,
+        "step": 10,
+        "unit": "K"
+      },
+      {
+        "label": "从热端送到冷端的热量",
+        "min": -100,
+        "max": 100,
+        "value": 50,
+        "step": 10,
+        "unit": "J"
+      }
+    ],
+    "boundary": "两个恒温热库，冷端固定 300 K；ΔS=Q(1/Tc−1/Th)。负 Q 仅作逆向热量账本，需要外界作用才能实现。",
+    "sources": [
+      [
+        "OpenStax · College Physics 2e",
+        "https://openstax.org/books/college-physics-2e/pages/15-6-entropy-and-the-second-law-of-thermodynamics-disorder-and-the-unavailability-of-energy",
+        "熵、热流方向与第二定律"
+      ]
+    ]
+  },
+  {
+    "id": "capacitor",
+    "title": "把电压加倍，能量怎么变",
+    "kind": "计算模型",
+    "goal": "调节电容与电压，分别比较电荷量和储能。",
+    "controls": [
+      {
+        "label": "电容",
+        "min": 1,
+        "max": 100,
+        "value": 20,
+        "step": 1,
+        "unit": "μF"
+      },
+      {
+        "label": "电压",
+        "min": 0,
+        "max": 20,
+        "value": 5,
+        "step": 0.5,
+        "unit": "V"
+      }
+    ],
+    "boundary": "理想固定电容器 Q=CV、E=CV²/2；不包含击穿、漏电与电介质非线性。",
+    "sources": [
+      [
+        "OpenStax · Capacitors",
+        "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance",
+        "电容定义、几何与电荷关系"
+      ]
+    ]
+  },
+  {
+    "id": "led",
+    "title": "用能隙换算一个光子",
+    "kind": "计算模型",
+    "goal": "改变半导体能隙和发出光子数，观察波长与总光能。",
+    "controls": [
+      {
+        "label": "能隙",
+        "min": 1.6,
+        "max": 3.2,
+        "value": 2.2,
+        "step": 0.05,
+        "unit": "eV"
+      },
+      {
+        "label": "发光光子计数",
+        "min": 1,
+        "max": 100,
+        "value": 30,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "取单个光子能量近似为 Eg、λ≈1240/Eg nm，假设全部按该能隙发光；不预测真实电光效率与光谱宽度。",
+    "sources": [
+      [
+        "Lawrence Berkeley National Laboratory · LEDs",
+        "https://ehs.lbl.gov/resource/light-emitting-diodes-leds/",
+        "半导体 LED 发光与照明特性"
+      ],
+      [
+        "U.S. Department of Energy · LED efficiency",
+        "https://www.energy.gov/science/bes/articles/led-lighting-may-now-shine-brighter",
+        "半导体发光与非辐射能量损耗"
+      ]
+    ]
+  },
+  {
+    "id": "solarcell",
+    "title": "在电流—电压曲线上找输出点",
+    "kind": "计算模型",
+    "goal": "改变光照与工作电压，观察电流和输出功率。",
+    "controls": [
+      {
+        "label": "相对光照",
+        "min": 0,
+        "max": 100,
+        "value": 100,
+        "step": 5,
+        "unit": "%"
+      },
+      {
+        "label": "工作电压",
+        "min": 0,
+        "max": 0.5,
+        "value": 0.3,
+        "step": 0.01,
+        "unit": "V"
+      }
+    ],
+    "boundary": "简化单二极管：I=Iph−I0(exp(V/0.026)−1)，Iph=0.03×光照 A、I0=10⁻9 A；忽略电阻与温变。",
+    "sources": [
+      [
+        "U.S. Department of Energy · Solar photovoltaic",
+        "https://www.energy.gov/eere/solar/solar-photovoltaic-technology-basics",
+        "光伏原理与半导体电荷分离"
+      ]
+    ]
+  },
+  {
+    "id": "sampling",
+    "title": "改变摄像机，观察车轮反转",
+    "kind": "计算模型",
+    "goal": "设置转速和每秒采样帧数，查看等间隔帧中的可见角位移。",
+    "controls": [
+      {
+        "label": "车轮每秒转数",
+        "min": 0,
+        "max": 20,
+        "value": 8,
+        "step": 0.25,
+        "unit": "Hz"
+      },
+      {
+        "label": "视频帧率",
+        "min": 4,
+        "max": 60,
+        "value": 12,
+        "step": 1,
+        "unit": "fps"
+      }
+    ],
+    "boundary": "单条辐条的角度采样，混叠频率折叠到 [−fs/2,fs/2)；不含曝光模糊或多辐条重复。",
+    "sources": [
+      [
+        "Computer Science Field Guide · 离散数据与数字表示",
+        "https://www.csfieldguide.org.nz/en/chapters/data-representation/",
+        "离散数据与数字表示与实例"
+      ],
+      [
+        "NASA · Sampling and aliasing",
+        "https://ntrs.nasa.gov/api/citations/20210022467/downloads/ExperimentalDesign_AE_rdr_reduced_size.pdf",
+        "采样、混叠与奈奎斯特条件"
+      ]
+    ]
+  },
+  {
+    "id": "compression",
+    "title": "给两种数据运行游程编码",
+    "kind": "编码操作",
+    "goal": "改变重复段长度与数据长度，比较编码前后的字节数。",
+    "controls": [
+      {
+        "label": "连续重复长度",
+        "min": 1,
+        "max": 12,
+        "value": 5,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "数据字节数",
+        "min": 24,
+        "max": 120,
+        "value": 48,
+        "step": 8,
+        "unit": ""
+      }
+    ],
+    "boundary": "每段保存 1 字节符号和 1 字节计数的 RLE；不含文件头、字典或通用压缩器，不代表所有格式。",
+    "sources": [
+      [
+        "Computer Science Field Guide · 无损与有损压缩",
+        "https://www.csfieldguide.org.nz/en/chapters/coding-compression/",
+        "无损与有损压缩与实例"
+      ]
+    ]
+  },
+  {
+    "id": "rgb",
+    "title": "把三通道加成屏幕颜色",
+    "kind": "颜色混合实验",
+    "goal": "调节红、绿通道，选择蓝通道，观察加色与十六进制编码。",
+    "controls": [
+      {
+        "label": "红色通道",
+        "min": 0,
+        "max": 255,
+        "value": 120,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "绿色通道",
+        "min": 0,
+        "max": 255,
+        "value": 170,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "蓝通道可用按钮切换 0/128/255。这里是 sRGB 码值混合，不模拟光谱或线性光能相加。",
+    "sources": [
+      [
+        "Computer Science Field Guide · 像素、RGB 与颜色编码",
+        "https://www.csfieldguide.org.nz/en/chapters/data-representation/images-and-colours/",
+        "像素、RGB 与颜色编码与实例"
+      ]
+    ]
+  },
+  {
+    "id": "binarysearch",
+    "title": "逐步问一次，砍掉一半",
+    "kind": "逐步算法",
+    "goal": "设定目标与比较次数，查看有序数组的候选区间如何缩小。",
+    "controls": [
+      {
+        "label": "目标整数",
+        "min": 1,
+        "max": 64,
+        "value": 45,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "已做比较次数",
+        "min": 0,
+        "max": 7,
+        "value": 2,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "在有序整数 1 至 64 中进行二分查找，显示离散步骤；无序数据不能直接使用该方法。",
+    "sources": [
+      [
+        "Computer Science Field Guide · 顺序查找与二分查找",
+        "https://www.csfieldguide.org.nz/en/chapters/algorithms/searching/",
+        "顺序查找与二分查找与实例"
+      ]
+    ]
+  },
+  {
+    "id": "hashing",
+    "title": "翻转输入位，检查短指纹",
+    "kind": "指纹计算实验",
+    "goal": "改变输入整数与单个翻转位，观察非加密哈希的输出位。",
+    "controls": [
+      {
+        "label": "输入整数",
+        "min": 0,
+        "max": 255,
+        "value": 42,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "要翻转的输入位",
+        "min": 0,
+        "max": 7,
+        "value": 0,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "32 位整数混合函数示范，不是密码学哈希。短指纹必有碰撞，不能由输出不同证明任何安全性质。",
+    "sources": [
+      [
+        "NIST · Hash function",
+        "https://csrc.nist.gov/glossary/term/hash_function",
+        "散列输出、碰撞与密码学性质"
+      ]
+    ]
+  },
+  {
+    "id": "packets",
+    "title": "让包乱序、丢失，再按序重组",
+    "kind": "随机到达实验",
+    "goal": "设置包数量与丢失位置，观察序号如何决定重建消息。",
+    "controls": [
+      {
+        "label": "分包数量",
+        "min": 3,
+        "max": 10,
+        "value": 6,
+        "step": 1,
+        "unit": ""
+      },
+      {
+        "label": "丢失包序号（0 为无）",
+        "min": 0,
+        "max": 10,
+        "value": 0,
+        "step": 1,
+        "unit": ""
+      }
+    ],
+    "boundary": "整数序号、已知包边界的教学重组，不完整实现 TCP；不模拟拥塞控制、校验和或真实重传时序。",
+    "sources": [
+      [
+        "IEEE · Packet switching",
+        "https://technav.ieee.org/topic/packet-switching/",
+        "分组交换网络与相关研究"
+      ]
+    ]
+  },
+  {
+    "id": "feedback",
+    "title": "给恒温系统设定目标与增益",
+    "kind": "计算模型",
+    "goal": "改变比例增益和目标温度，观察温度响应与控制输入。",
+    "controls": [
+      {
+        "label": "比例增益 Kp",
+        "min": 0.1,
+        "max": 3,
+        "value": 1,
+        "step": 0.1,
+        "unit": ""
+      },
+      {
+        "label": "目标温度",
+        "min": 25,
+        "max": 60,
+        "value": 40,
+        "step": 1,
+        "unit": "°C"
+      }
+    ],
+    "boundary": "离散一阶热过程 T′=0.1u−0.02(T−20)，u=clip(Kp×误差,0,20)，每步 1 s；虚构装置，不是家电调参建议。",
+    "sources": [
+      [
+        "University of Michigan · PID control",
+        "https://eecs.umich.edu/courses/eecs373.w05/lecture/control.html",
+        "反馈控制及 PID 各项作用"
+      ]
+    ]
+  },
+  {
+    "id": "neural",
+    "title": "真的训练一个小分类器",
+    "kind": "真实梯度下降",
+    "goal": "选择学习率与训练步数，观察 AND 样本的概率和交叉熵。",
+    "controls": [
+      {
+        "label": "梯度下降学习率",
+        "min": 0.05,
+        "max": 1,
+        "value": 0.3,
+        "step": 0.05,
+        "unit": ""
+      },
+      {
+        "label": "训练步数",
+        "min": 0,
+        "max": 500,
+        "value": 100,
+        "step": 10,
+        "unit": ""
+      }
+    ],
+    "boundary": "单个 sigmoid 神经元，训练四个 AND 点，批量梯度下降；线性可分示例，不能用单神经元解决 XOR。",
+    "sources": [
+      [
+        "Google Developers · Neural network training",
+        "https://codelabs.developers.google.com/codelabs/keras-flowers-transfer-learning",
+        "图像输入、模型训练、权重与验证"
+      ]
+    ]
+  },
+  {
+    "id": "phases",
+    "title": "转动月球与画面，追踪被照亮的一半",
+    "kind": "计算模型",
+    "goal": "改变日月角距和屏幕方向，比较月面亮区与照亮比例。",
+    "controls": [
+      {
+        "label": "月球相对太阳角距",
+        "min": 0,
+        "max": 360,
+        "value": 90,
+        "step": 5,
+        "unit": "°"
+      },
+      {
+        "label": "画面旋转",
+        "min": -90,
+        "max": 90,
+        "value": 0,
+        "step": 5,
+        "unit": "°"
+      }
+    ],
+    "boundary": "理想球体由远处太阳照明，观察者在正前方；无地影、天平动与真实地月距离变化。",
+    "sources": [
+      [
+        "NASA Science · Moon phases",
+        "https://science.nasa.gov/moon/moon-phases/",
+        "Moon phases的科学解释"
+      ]
+    ]
+  },
+  {
+    "id": "eclipse",
+    "title": "把轨道倾角加入日月对齐",
+    "kind": "轨道几何示意",
+    "goal": "改变日月角距和轨道倾角，观察新月、满月为何未必发生食。",
+    "controls": [
+      {
+        "label": "日月角距",
+        "min": 0,
+        "max": 360,
+        "value": 0,
+        "step": 1,
+        "unit": "°"
+      },
+      {
+        "label": "轨道倾角",
+        "min": 0,
+        "max": 5.2,
+        "value": 5,
+        "step": 0.1,
+        "unit": "°"
+      }
+    ],
+    "boundary": "结点方向固定，黄纬近似 β=i sin(角距−90°)；食窗口只用角阈值示意，不计算真实食日期、路径或接触时刻。",
+    "sources": [
+      [
+        "NASA Science · Eclipses",
+        "https://science.nasa.gov/moon/eclipses/",
+        "Eclipses的科学解释"
+      ]
+    ]
+  },
+  {
+    "id": "tides",
+    "title": "改变距离，比较潮汐差分作用",
+    "kind": "计算模型",
+    "goal": "改变外天体距离与地表位置，观察潮汐作用的方向和反立方尺度。",
+    "controls": [
+      {
+        "label": "外天体相对距离",
+        "min": 0.6,
+        "max": 2,
+        "value": 1,
+        "step": 0.05,
+        "unit": ""
+      },
+      {
+        "label": "地表点相对连线方向",
+        "min": 0,
+        "max": 360,
+        "value": 0,
+        "step": 5,
+        "unit": "°"
+      }
+    ],
+    "boundary": "固定外天体质量，潮汐强度近似 ∝1/d³，双隆起画面仅是平衡潮示意；不预报任何海岸潮高或时间。",
+    "sources": [
+      [
+        "NOAA · Moon and tides",
+        "https://oceanservice.noaa.gov/facts/moon-tide.html",
+        "潮汐力、双侧隆起与地月系统"
+      ]
+    ]
+  },
+  {
+    "id": "seasons",
+    "title": "改变倾角，再绕太阳走一圈",
+    "kind": "计算模型",
+    "goal": "调整地轴倾角与公转位置，比较固定北纬 40° 的日照几何。",
+    "controls": [
+      {
+        "label": "地轴倾角",
+        "min": 0,
+        "max": 30,
+        "value": 23.4,
+        "step": 0.5,
+        "unit": "°"
+      },
+      {
+        "label": "公转位置",
+        "min": 0,
+        "max": 360,
+        "value": 90,
+        "step": 5,
+        "unit": "°"
+      }
+    ],
+    "boundary": "圆轨道，固定北纬 40°，太阳赤纬 δ=asin(sinε sinL)；计算正午高度与几何昼长，忽略折射和气候滞后。",
+    "sources": [
+      [
+        "NASA Space Place · Seasons",
+        "https://spaceplace.nasa.gov/seasons/en/",
+        "地轴倾斜、太阳高度与季节"
+      ]
+    ]
+  },
+  {
+    "id": "spectrum",
+    "title": "把不同元素的谱线放在一起",
+    "kind": "计算模型",
+    "goal": "选择元素和谱线展宽，观察双线能否分开。",
+    "controls": [
+      {
+        "label": "示意元素",
+        "min": 0,
+        "max": 2,
+        "value": 0,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "氢 H",
+          "氦 He",
+          "钠 Na"
+        ]
+      },
+      {
+        "label": "线宽参数",
+        "min": 0.2,
+        "max": 5,
+        "value": 0.6,
+        "step": 0.2,
+        "unit": "nm"
+      }
+    ],
+    "boundary": "选取少量常见可见谱线，人工 Gaussian 展宽与相同线强；非完整原子光谱，也不推断真实丰度或温度。",
+    "sources": [
+      [
+        "NASA Imagine · Spectra",
+        "https://imagine.gsfc.nasa.gov/science/toolbox/spectra2.html",
+        "吸收光谱、发射光谱与元素识别"
+      ]
+    ]
+  },
+  {
+    "id": "fusion",
+    "title": "算出质量差对应的能量",
+    "kind": "计算模型",
+    "goal": "改变转化的质量与质量亏损比例，按 E=Δmc² 核算能量。",
+    "controls": [
+      {
+        "label": "参与反应的质量",
+        "min": 1,
+        "max": 100,
+        "value": 10,
+        "step": 1,
+        "unit": "g"
+      },
+      {
+        "label": "质量亏损比例",
+        "min": 0.1,
+        "max": 1,
+        "value": 0.7,
+        "step": 0.05,
+        "unit": "%"
+      }
+    ],
+    "boundary": "直接质量—能量换算，c=299792458 m/s；不模拟聚变反应率、点火条件或太阳内部结构。",
+    "sources": [
+      [
+        "NASA Science · Stars",
+        "https://science.nasa.gov/universe/stars/",
+        "Stars的科学解释"
+      ]
+    ]
+  },
+  {
+    "id": "redshift",
+    "title": "把同一组谱线一起移动",
+    "kind": "计算模型",
+    "goal": "改变红移参数和参考谱线，比较观测波长与波长比。",
+    "controls": [
+      {
+        "label": "红移 z",
+        "min": 0,
+        "max": 3,
+        "value": 0.5,
+        "step": 0.05,
+        "unit": ""
+      },
+      {
+        "label": "参考线",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "step": 1,
+        "unit": "",
+        "labels": [
+          "Hβ 486.1 nm",
+          "Hα 656.3 nm",
+          "示意 1000 nm"
+        ]
+      }
+    ],
+    "boundary": "定义 λobs=(1+z)λemit；不把任意大红移直接换成经典速度，不区分引力、运动与宇宙学来源。",
+    "sources": [
+      [
+        "NASA Science · Spectroscopy",
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/",
+        "Spectroscopy的科学解释"
+      ]
+    ]
+  },
+  {
+    "id": "cmb",
+    "title": "让热辐射随膨胀冷却",
+    "kind": "计算模型",
+    "goal": "改变膨胀尺度因子和观测波长，比较黑体谱的形状与峰值。",
+    "controls": [
+      {
+        "label": "相对今天的尺度因子",
+        "min": 0.2,
+        "max": 2,
+        "value": 1,
+        "step": 0.05,
+        "unit": ""
+      },
+      {
+        "label": "观测波长",
+        "min": 0.3,
+        "max": 6,
+        "value": 1,
+        "step": 0.1,
+        "unit": "mm"
+      }
+    ],
+    "boundary": "理想绝热宇宙学冷却 T=2.725/a K；Bλ 黑体谱归一化显示，忽略前景和各向异性。",
+    "sources": [
+      [
+        "NASA LAMBDA · Cosmic microwave background",
+        "https://lambda.gsfc.nasa.gov/resources/graphic_history/microwaves.html",
+        "最后散射时期、背景观测与温度起伏"
+      ]
+    ]
+  },
+  {
+    "id": "gravitywaves",
+    "title": "把两臂相位差转成明暗",
+    "kind": "计算模型",
+    "goal": "改变相位差与显示放大，观察理想干涉读出怎样响应。",
+    "controls": [
+      {
+        "label": "两臂相位差",
+        "min": -1,
+        "max": 1,
+        "value": 0.1,
+        "step": 0.01,
+        "unit": "rad"
+      },
+      {
+        "label": "光学相位放大显示",
+        "min": 1,
+        "max": 5,
+        "value": 2,
+        "step": 0.5,
+        "unit": ""
+      }
+    ],
+    "boundary": "I=(1−cosΔφ)/2 的理想暗端干涉示意，滑杆不是实际引力波应变；不模拟 LIGO 光腔、噪声或真实探测灵敏度。",
+    "sources": [
+      [
+        "LIGO Scientific Collaboration · Gravitational-wave science",
+        "https://ligo.org/gravitational-wave-science/",
+        "引力波、干涉仪与探测机制"
+      ]
+    ]
+  },
+  {
+    "id": "supernova",
+    "title": "比较放射性衰变的理想光变",
+    "kind": "计算模型",
+    "goal": "调节半衰期与初始相对亮度，比较对数下降。",
+    "controls": [
+      {
+        "label": "假设半衰期",
+        "min": 5,
+        "max": 100,
+        "value": 40,
+        "step": 5,
+        "unit": "天"
+      },
+      {
+        "label": "初始相对亮度",
+        "min": 1,
+        "max": 10,
+        "value": 5,
+        "step": 0.5,
+        "unit": ""
+      }
+    ],
+    "boundary": "单一指数衰变 L=L0×2^(−t/t½)，只是光变尾部的一种简化；不判断真实超新星类型，也不模拟多种能量来源。",
+    "sources": [
+      [
+        "NASA Science · Stellar life cycles",
+        "https://science.nasa.gov/universe/stars/",
+        "Stellar life cycles的科学解释"
+      ]
+    ]
+  },
+  {
+    "id": "comet",
+    "title": "分别转动轨道速度和太阳方向",
+    "kind": "向量几何实验",
+    "goal": "改变彗星位置与运动方向，检查尾巴主要参考什么。",
+    "controls": [
+      {
+        "label": "彗星绕太阳的方位",
+        "min": 0,
+        "max": 360,
+        "value": 60,
+        "step": 5,
+        "unit": "°"
+      },
+      {
+        "label": "速度方向",
+        "min": 0,
+        "max": 360,
+        "value": 150,
+        "step": 5,
+        "unit": "°"
+      }
+    ],
+    "boundary": "离子尾大致背向太阳的平面向量示意；尘埃尾曲率只画为概念线，不计算粒子轨道或磁场结构。",
+    "sources": [
+      [
+        "NASA Science · Comet facts",
+        "https://science.nasa.gov/solar-system/comets/facts/",
+        "Comet facts的科学解释"
+      ]
+    ]
+  },
+  {
+    "id": "rings",
+    "title": "让内外颗粒按各自周期绕行",
+    "kind": "计算模型",
+    "goal": "改变轨道半径和经过时间，观察行星环为何不是刚体盘。",
+    "controls": [
+      {
+        "label": "外颗粒 / 内颗粒轨道半径",
+        "min": 1.1,
+        "max": 3,
+        "value": 2,
+        "step": 0.1,
+        "unit": ""
+      },
+      {
+        "label": "经过内轨道周期数",
+        "min": 0,
+        "max": 5,
+        "value": 1,
+        "step": 0.05,
+        "unit": ""
+      }
+    ],
+    "boundary": "中心质量主导的圆轨道，外周期/内周期=r^(3/2)，忽略颗粒碰撞、自引力与卫星共振。",
+    "sources": [
+      [
+        "NASA Science · Saturn facts",
+        "https://science.nasa.gov/saturn/facts/",
+        "Saturn facts的科学解释"
+      ]
+    ]
+  }
+]

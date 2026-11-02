@@ -1,5 +1,5 @@
 import http from'node:http';import {fileURLToPath,pathToFileURL}from'node:url';import path from'node:path';import fs from'node:fs/promises';import{randomBytes,randomUUID,timingSafeEqual}from'node:crypto';
-import{InputError,validateGenerated,makePrompt}from'./lib/exhibit.mjs';import{boundedFetch,research,findCover}from'./lib/research.mjs';
+import{InputError,validateGenerated,makePrompt,LAB_CATALOG}from'./lib/exhibit.mjs';import{boundedFetch,research,findCover}from'./lib/research.mjs';
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const safeEqual=(a,b)=>{if(typeof a!=='string'||typeof b!=='string')return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);};
 export function providerConfig(raw){
@@ -45,6 +45,7 @@ export async function createMuseum({projectRoot=ROOT,dataDir=path.join(projectRo
     if(!authenticated)throw new InputError('请先打开本机博物馆首页',401);
     if(req.method==='POST'&&(req.headers.origin!==origin||!safeEqual(req.headers['x-museum-csrf'],csrf)))throw new InputError('请求来源或会话校验失败',403);
     if(req.method==='GET'&&url.pathname==='/api/session'){json(res,200,{csrf,configured:!!(provider.baseUrl&&provider.model&&provider.apiKey),baseUrl:provider.baseUrl,model:provider.model});return;}
+    if(req.method==='GET'&&url.pathname==='/api/labs'){json(res,200,{labs:LAB_CATALOG});return;}
     if(req.method==='GET'&&url.pathname==='/api/backup'){const backup=await queue(async()=>({version:1,exhibits:await library(),drafts:await drafts()}));json(res,200,backup);return;}
     if(req.method==='POST'&&url.pathname==='/api/restore'){
      const body=await readJson(req,16*1024*1024);
@@ -98,7 +99,7 @@ export async function createMuseum({projectRoot=ROOT,dataDir=path.join(projectRo
    const content=await fs.readFile(target).catch(()=>{throw new InputError('没有这个文件',404);});
    const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png'};
    const headers={'Content-Type':types[path.extname(target)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"};
-   if(relative==='index.html')headers['Set-Cookie']='museum_session='+session+'; HttpOnly; SameSite=Strict; Path=/';
+   if(relative==='index.html'||relative==='labs.html')headers['Set-Cookie']='museum_session='+session+'; HttpOnly; SameSite=Strict; Path=/';
    res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:content);
   }catch(error){json(res,error instanceof InputError?error.status:500,{error:error instanceof InputError?error.message:'操作暂未成功，请检查本机设置或稍后重试。密钥不会写入错误信息。'});}
  });
