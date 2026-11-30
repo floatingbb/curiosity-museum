@@ -1,5 +1,9 @@
 # Curiosity Museum · 好奇心博物馆
 
+[中文](#中文) | [English](#english)
+
+<a id="中文"></a>
+
 把一个问题，变成一件可以阅读、预测、收藏的科学展品。暖白靛蓝界面，适配窄屏，默认附带 **6 件完整示例**。
 
 一个可自行运行和扩展的科学探索项目。内置完整展品、互动实验、收藏与学习记录，并支持使用自己的 AI API 密钥生成新展品。
@@ -99,3 +103,59 @@ node scripts/audit-privacy.mjs
 项目代码采用 MIT，见 `LICENSE`。第三方图片仍各自按原授权使用，**不因代码采用 MIT 就变成 MIT**；署名与完整来源见 `content/image-credits.json` 及各展品来源页。Wikipedia 检索文字及衍生内容应遵守原页面许可，机构资料也以各自授权为准。
 
 接口格式参考：[Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)、[API production practices](https://developers.openai.com/api/docs/guides/production-best-practices)。
+
+---
+
+## English
+
+### Curiosity Museum
+
+Turn a question into a science exhibit you can read, explore, and save. This project includes **6 complete example exhibits and 94 preset interactive experiments**, with a responsive interface for desktop and narrow screens.
+
+### Features
+
+- Read exhibits, make predictions, take self-check quizzes, and keep favorites, notes, reading history, and learning progress.
+- Adjust experiment parameters, repeat randomized trials, reset experiments, and retain up to five comparison runs for the current session.
+- Generate new exhibit drafts with your own compatible AI API, review them, and decide whether to add them to your collection.
+- Retrieve reference material from Wikipedia or supported research-institution HTTPS pages, and look for openly licensed Commons images with attribution.
+- Associate generated exhibits with validated preset experiment IDs. The model cannot generate or execute new experiment JavaScript.
+
+Experiments are educational illustrations or simplified calculations, **not measurements or professional simulations**. Generated material is marked as AI-organized and awaiting human verification; structural validation does not establish scientific accuracy.
+
+### Quick start
+
+Requires **Node.js 22.13 or later**. Download and extract the repository, then double-click `Start.cmd` on Windows or run `sh start.sh` on macOS/Linux. Alternatively:
+
+```sh
+node --env-file-if-exists=.env server.mjs
+```
+
+Open the address printed by the server, normally `http://127.0.0.1:8787`. There are no third-party runtime dependencies and no `npm install` step. The bundled examples and experiments work without an AI key.
+
+### Optional AI generation
+
+Open “生成设置” (Generation settings) and enter your provider's Chat Completions-compatible base URL, model name, and API key. These settings remain in the local server process and disappear when it restarts. For persistent configuration, copy `.env.example` to a private `.env` and restart.
+
+Generation sends the current topic, retrieved references, and exhibit format to your chosen provider, not personal notes, favorites, history, or learning progress. Provider charges may apply. Review source text, scientific conditions, and image attribution before accepting a draft.
+
+### Storage and backup
+
+| Data | Location |
+| --- | --- |
+| Added exhibits and saved drafts | Local `data/exhibits.json` and `data/drafts/` |
+| Notes, favorites, history, and learning state | Current browser's local storage |
+| API settings | Server process memory, or your private `.env` |
+| Full JSON backup | Your chosen download location |
+
+Use “导出全部备份” (Export full backup) to include learning records, added exhibits, and saved drafts; import it after starting the application on another computer. Keys and `.env` are excluded. **There is no account system or automatic cross-device synchronization.** Clearing browser data can remove learning records.
+
+Customize writing requirements in `templates/exhibit-template.json`; update validation and rendering when changing the format. Initial exhibits also appear in `public/app.js`, so seed changes must be kept in sync.
+
+### Checks and licensing
+
+```sh
+node --test
+node scripts/audit-privacy.mjs
+```
+
+Tests use mocked AI and retrieval services. They do not replace scientific review or device testing. Code is MIT-licensed; images and retrieved material retain their own licenses. See [LICENSE](LICENSE) and [image credits](content/image-credits.json). The detailed Chinese guide above contains additional usage and contribution notes.
