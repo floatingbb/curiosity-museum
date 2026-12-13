@@ -99,7 +99,56 @@ function renderHero(){
  $('#hero-hint').textContent=today?'今日推荐仅从未学习中选择 · 点开不会自动标记':'可以随时复习 · 也可以手动改回未学习';
  $('#dateline').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
 }
+
+// Learning paths are calculated from the local library and progress only.
+const deeperNotes={
+ pendulum:['轨迹分离不代表能量不守恒。','在小角度下可用 sin θ ≈ θ 线性化；大摆角要保留非线性项。','对两条相近轨迹计算 ln[δ(t)/δ(0)] / t。正的有限时间增长率提示局部敏感性，单次测量不能证明混沌。'],
+ shrimp:['高速水流可能让局部压力降低。','忽略损失和高度变化时，p + ρv²/2 保持不变。','取远处静水压 p∞，令局部压力等于饱和蒸气压 pᵥ，可得临界速度估计 √[2(p∞−pᵥ)/ρ]。非稳态和气核会改变实际起泡条件。'],
+ gears:['啮合齿轮在接触位置传递运动。','外啮合时 ω₂/ω₁ = −Z₁/Z₂，Z 是齿数。','由节圆切向速度相等得到 r₁ω₁ = −r₂ω₂。相同模数下半径与齿数成正比，级联传动的总速比是各级速比之积。'],
+ fractal:['重复同一条规则，边界会显出细节。','从 z₀ = 0 开始，重复 zₙ₊₁ = zₙ² + c。','若 |c| ≤ 2 且 |z| > 2，则 |z²+c| ≥ |z|²−2 > |z|，迭代逃逸。有限步内尚未逃逸不等于永不逃逸。'],
+ ferro:['磁场会改变磁性液体的表面形状。','磁场作用与重力、表面张力竞争。','深液层近似下，重力与毛细恢复项的尺度为 ρg 和 γk²。令两项相当得到 k ≈ √(ρg/γ)，对应长度 2π/k。示意场强不能换算成实测磁感应强度。'],
+ lens:['大质量天体会改变远处光线的路径。','点质量薄透镜近似下，β = θ − θᴱ²/θ。','将方程乘以 θ，解二次方程得到 θ± = (β ± √(β²+4θᴱ²))/2。同轴时 β = 0，旋转对称使像形成角半径为 θᴱ 的环。']
+};
+function pathWeights(e){
+ const words=x=>String(x.tags||'').split(/[ ×、·，,/]+/).filter(Boolean);
+ const score=x=>(x.category===e.category?2:0)+(x.related===e.id||e.related===x.id?3:0)+words(x).filter(w=>words(e).includes(w)).length*2;
+ return exhibits.filter(x=>x.id!==e.id).map(x=>({x,w:score(x)})).sort((a,b)=>b.w-a.w);
+}
+function nextMuseum(){
+ const refs=[...new Set([...state.saved,...state.history.slice(0,8).map(h=>h.id)])].map(byId).filter(Boolean);
+ const rank=new Map(exhibits.map(e=>[e.id,0]));
+ for(const e of refs)for(const {x,w} of pathWeights(e))rank.set(x.id,rank.get(x.id)+w*(state.saved.includes(e.id)?2:1));
+ return exhibits.filter(e=>!state.learned.includes(e.id)&&!state.saved.includes(e.id)).sort((a,b)=>rank.get(b.id)-rank.get(a.id)).slice(0,4)
+}
+function addPath(e,name){
+ const root=$('#tab-content');if(!root?.append)return;
+ const panel=document.createElement('section');panel.className='museum-path';
+ if(name==='lab'){
+  const sliders=Array.from(root.querySelectorAll('input[type=range]'));if(!sliders.length)return;
+  const summary=()=>sliders.map(s=>[s.closest('label')?.firstChild?.textContent?.trim()||s.getAttribute('aria-label')||s.id,s.value]);
+  panel.innerHTML='<h3>自由实验 · 参数对照</h3><p>先记录 A，调节滑杆再记录 B。只对比参数，观察结果可写入展品笔记。</p><button>记录 A</button> <button>记录 B</button> <button>恢复 A</button><div></div>';
+  let a,b;const [first,second,restore]=panel.querySelectorAll('button');restore.disabled=true;
+  const draw=()=>{panel.querySelector('div').innerHTML=summary().map(([k,v],i)=>'<p>'+esc(k)+'　A '+esc(a?.[i]?.[1]??'—')+'　B '+esc(b?.[i]?.[1]??'—')+'</p>').join('')};
+  first.onclick=()=>{a=summary();restore.disabled=false;draw()};second.onclick=()=>{b=summary();draw()};
+  restore.onclick=()=>sliders.forEach((s,i)=>{s.value=a[i][1];s.dispatchEvent(new Event('input',{bubbles:true}))});root.append(panel);return
+ }
+ if(name!=='wonder'&&name!=='story')return;
+ const levels=Object.hasOwn(deeperNotes,e.id)?deeperNotes[e.id]:[e.summary||e.wonder,e.story.map(p=>p[0]).join(' · '),e.limit||'请查阅展品资料与实验边界。'];
+ const related=pathWeights(e).filter(r=>r.w>0).slice(0,4);
+ panel.innerHTML='<div class="path-levels">'+['直观','本科',Object.hasOwn(deeperNotes,e.id)?'推导':'模型边界'].map((v,i)=>'<button data-level="'+i+'">'+v+'</button>').join('')+'</div><p></p><h3>知识关联 · '+esc(e.title)+'</h3><div class="path-links">'+related.map(({x},i)=>'<button data-jump="'+i+'"><small>'+esc(x.related===e.id||e.related===x.id?'关联展品':x.category===e.category?x.category:x.tags)+'</small>'+esc(x.title)+'</button>').join('')+'</div><button data-refs>查看来源与模型限制 ↗</button>';
+ const choose=i=>{panel.querySelector('p').textContent=levels[i];panel.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===i)))};
+ panel.onclick=ev=>{const a=ev.target.closest('button')?.dataset;if(!a)return;if(a.level!==undefined)choose(+a.level);if(a.jump!==undefined)openExhibit(related[+a.jump].x.id);if(a.refs!==undefined)showTab('sources')};
+ choose(name==='story'?1:0);root.append(panel)
+}
+function museumSuggestions(){
+ const anchor=$('#hero-hint');if(!anchor?.after||!document.createElement)return;
+ let box=$('#museum-suggestions');if(!box){box=document.createElement('details');box.id='museum-suggestions';box.className='museum-path';anchor.after(box)}
+ const choices=nextMuseum();box.innerHTML='<summary>根据收藏与最近阅读继续探索</summary>'+choices.map((e,i)=>'<button data-next-exhibit="'+i+'">'+esc(e.title)+'</button>').join('')+(choices.length?'':'<p>已看完当前推荐，可回顾收藏。</p>');
+ box.onclick=event=>{const i=event.target.closest('button')?.dataset.nextExhibit;if(i!==undefined)openExhibit(choices[+i].id)}
+}
+
 function render(){
+ museumSuggestions();
  renderHero();
  $('#saved-count').textContent=state.saved.length;
  const headings={all:['THE COLLECTION','从哪里开始好奇？'],saved:['YOUR CABINET','属于你的好奇心收藏'],history:['YOUR FOOTPRINTS','每一次探索，都有迹可循']};
@@ -141,6 +190,7 @@ function showTab(name){
  if(tab==='story')$('#tab-content').innerHTML=`<div class="reading">${e.story.map(([h,p])=>`<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('')}<button class="outline" data-next="lab">${e.quiz&&!e.labId?'做一道预测题':'亲手试一试'} →</button></div>`;
  if(tab==='sources')$('#tab-content').innerHTML=`<div class="sources-list"><div class="notice"><b>事实与模型分开看</b><br>本展品列出可追溯来源。AI 新增内容仍需人工核验，存在有效链接不等于事实已核实；模型和演示的适用条件见下文。</div>${e.sources.map(([n,u,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗<small>${esc(d)}</small></a>`).join('')}${imageSource(e)}<p class="notice"><b>本展品演示的边界</b><br>${esc(e.limit)}</p><p class="body-copy">封面采用已注明来源的实拍、馆藏照片、数学计算图或天文观测图，不使用 AI 生成封面。互动实验中的原理示意与数值模拟由本程序绘制，不是实验测量数据。图片按各自列明的授权使用。</p></div>`;
  if(tab==='lab')mountLab(e);
+ addPath(e,tab);
 }
 function deriv(s,g=9.81){
  const [a,b,u,v]=s,d=a-b,den=3-Math.cos(2*d);
