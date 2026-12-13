@@ -89,7 +89,12 @@ function gearSvg(x,y,r,n,color){let pts=[];for(let i=0;i<n*4;i++){let a=i/(n*4)*
 function renderHero(){
  refreshToday();
  $('#hero-number').textContent=today?' / '+today.no:' / 全部已学习';$('#hero-title').textContent=today?today.title:'全部展品已学习完成。';$('#hero-question').textContent=today?today.question:'今天不再推荐已学习展品。可在「已学习」里复习，也可以手动把某件改回未学习。';$('#hero-tags').textContent=today?today.tags:`已学习 ${state.learned.length} / ${exhibits.length} 件`;
- $('#hero-art').innerHTML=today?art(today.id):'<div class="all-learned"><span>✓</span><p>给每一次认真探索，留下标记。</p></div>';
+ const heroArt=$('#hero-art');
+ const coverKey=today?'exhibit:'+today.id:'complete';
+ if(heroArt.dataset.coverKey!==coverKey){
+  heroArt.innerHTML=today?art(today.id):'<div class="all-learned"><span>✓</span><p>给每一次认真探索，留下标记。</p></div>';
+  heroArt.dataset.coverKey=coverKey;
+ }
  $('#explore-today').disabled=!today;$('#explore-today').textContent=today?'开始探索 ↗':'全部已学习';
  $('#hero-hint').textContent=today?'今日推荐仅从未学习中选择 · 点开不会自动标记':'可以随时复习 · 也可以手动改回未学习';
  $('#dateline').textContent=new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
