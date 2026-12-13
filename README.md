@@ -4,6 +4,12 @@
 
 <a id="中文"></a>
 
+## 下载后直接用
+
+[下载 ZIP](https://github.com/floatingbb/curiosity-museum/archive/refs/heads/main.zip) → 全部解压 → 用 Chrome 或 Edge 打开根目录的 **`offline.html`**。无需安装 EXE、Node.js 或配置密钥。私有仓库需要先登录有访问权的 GitHub 账号。
+
+离线版可阅读 6 件展品、搜索、收藏和查看来源。互动实验及 AI 生成功能请用完整版。安装 Node.js 22.13 或更高版本后，Windows 双击 `Start.cmd`，macOS / Linux 运行 `sh start.sh`。
+
 把一个问题，变成一件可以阅读、预测、收藏的科学展品。暖白靛蓝界面，适配窄屏，默认附带 **6 件完整示例**。
 
 一个可自行运行和扩展的科学探索项目。内置完整展品、互动实验、收藏与学习记录，并支持使用自己的 AI API 密钥生成新展品。
@@ -22,9 +28,6 @@
 
 今日推荐未变化时保留原封面节点，切换标签页或更新学习记录时减少重复绘制。
 
-## 2026-12-12 维护记录
-
-修复 JSON 备份文件名在本地日期与 UTC 日期不一致时偏移一天的问题。文件名使用设备本地日期，备份内容和恢复格式保持不变。通过 25 项自动化测试及芝加哥、上海、UTC 日期检查。
 
 ## 动手实验
 
@@ -34,7 +37,7 @@
 
 每项实验注明操作目标与模型边界。生物结构、资源配对等使用过程示意；数学、编码与部分物理模型运行简化计算。它们不代表真实测量或专业仿真。实验配置与来源见 `content/lab-catalog.json`，受控实现见 `public/museum-labs.js`。
 
-## 不用密钥也能先看看
+## 启动完整版
 
 1. 安装 [Node.js](https://nodejs.org/) 22.13 或更高版本。
 2. 在仓库页面选择 **Code → Download ZIP**，解压到固定文件夹。
@@ -125,6 +128,8 @@ node scripts/audit-privacy.mjs
 ---
 
 ## English
+
+Extract the [ZIP](https://github.com/floatingbb/curiosity-museum/archive/refs/heads/main.zip) and open `offline.html` in a desktop browser. Offline reading includes six exhibits. Start the server for experiments and AI tools.
 
 ### Curiosity Museum
 
