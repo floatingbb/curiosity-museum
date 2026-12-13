@@ -16,6 +16,23 @@ async function readJson(request,max=40000){
  const chunks=[];let size=0;for await(const chunk of request){size+=chunk.length;if(size>max)throw new InputError('请求过大',413);chunks.push(chunk);}
  try{return JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw new InputError('JSON 格式不正确');}
 }
+
+// Reserve a configurable amount before sending each generation request.
+function generationLimit(name,fallback){
+ const v=process.env[name];if(v==null||v==='')return fallback;
+ const n=Number(v);if(!Number.isFinite(n)||n<0)throw new InputError('生成预算配置无效：'+name,400);return n
+}
+function nextCharge(prev,now){
+ const day=now.toISOString().slice(0,10),month=day.slice(0,7);
+ const amount=generationLimit('MUSEUM_ESTIMATE_PER_CALL',1);
+ if(amount<=0)throw new InputError('每次预留额度必须大于 0',400);
+ const today=(prev.day===day?prev.today:0)+amount,monthly=(prev.month===month?prev.monthly:0)+amount;
+ if(!Number.isFinite(today)||!Number.isFinite(monthly))throw new InputError('请检查本机预算记录',400);
+ if(today>generationLimit('MUSEUM_DAILY_BUDGET',Infinity)+1e-9||monthly>generationLimit('MUSEUM_MONTHLY_BUDGET',Infinity)+1e-9)throw new InputError('已达到本机生成预算，暂不发送模型请求',429);
+ return {day,month,today,monthly}
+}
+const simpleTitle=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s，。！？、：；,.!?;:·《》“”"'—-]/gu,'');
+
 export async function createMuseum({projectRoot=ROOT,dataDir=path.join(projectRoot,'data'),config={},fetcher=fetch}={}){
  const publicDir=path.join(projectRoot,'public'),session=randomBytes(32).toString('hex'),csrf=randomBytes(32).toString('hex');let provider=providerConfig(config),busy=false,saveQueue=Promise.resolve();
  const seeds=JSON.parse(await fs.readFile(path.join(projectRoot,'content','seed-exhibits.json'),'utf8'));
@@ -75,19 +92,27 @@ export async function createMuseum({projectRoot=ROOT,dataDir=path.join(projectRo
      const body=await readJson(req);if(typeof body.topic!=='string'||body.topic.trim().length<2||body.topic.length>160)throw new InputError('请输入 2 至 160 字的主题');
      if(body.urls!==undefined&&(!Array.isArray(body.urls)||body.urls.some(u=>typeof u!=='string')))throw new InputError('资料网址格式不正确');
      busy=true;try{
-      const cfg={...provider},sources=await research(body.topic.trim(),body.urls||[],fetcher),related=[...seeds,...await library()];
+      const cfg={...provider},related=[...seeds,...await library()];
+      const topicKey=simpleTitle(body.topic);
+      if(!topicKey)throw new InputError('请输入有效的展品主题');
+      if(related.some(e=>[e.title,e.question,e.requestTopic].some(s=>simpleTitle(s)===topicKey)))throw new InputError('展厅已有相同标题或主题，请先搜索后再生成',409);
+      const budgetFile=path.join(dataDir,'generation-budget.json');
+      let previous={};try{previous=JSON.parse(await fs.readFile(budgetFile,'utf8'))}catch(err){if(err.code!=='ENOENT')throw err}
+      nextCharge(previous,new Date());
+      const sources=await research(body.topic.trim(),body.urls||[],fetcher);
+      await writeJson(budgetFile,nextCharge(previous,new Date()));
       const response=await boundedFetch(cfg.baseUrl+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model:cfg.model,messages:makePrompt(template,body.topic.trim(),sources,related),response_format:{type:'json_object'},stream:false})},fetcher,1500000);
       let raw;try{const envelope=JSON.parse(response.text),message=envelope.choices?.[0]?.message?.content;raw=JSON.parse(message);}catch{throw new InputError('AI 没有返回有效 JSON，请检查模型兼容性或重试',422);}
       if(raw.insufficient)throw new InputError('现有资料不足以生成完整展品，请更换主题或补充机构资料网址',422);
       const exhibit=validateGenerated(raw,related.map(e=>e.id)),id='generated-'+randomUUID();
-      Object.assign(exhibit,{id,generated:true,reviewStatus:'pending',generatedAt:new Date().toISOString(),sources:sources.map(s=>[s.title,s.url,s.kind+'；'+s.license]),cover:await findCover(body.topic.trim(),fetcher)});
+      Object.assign(exhibit,{id,requestTopic:body.topic.trim(),generated:true,reviewStatus:'pending',generatedAt:new Date().toISOString(),sources:sources.map(s=>[s.title,s.url,s.kind+'；'+s.license]),cover:await findCover(body.topic.trim(),fetcher)});
       await writeJson(path.join(dataDir,'drafts',id+'.json'),exhibit);json(res,200,{draft:exhibit});return;
      }finally{busy=false;}
     }
     if(req.method==='POST'&&url.pathname==='/api/library'){
      const body=await readJson(req);if(typeof body.draftId!=='string'||!/^generated-[0-9a-f-]{36}$/.test(body.draftId))throw new InputError('草稿编号不正确');
      const draft=JSON.parse(await fs.readFile(path.join(dataDir,'drafts',body.draftId+'.json'),'utf8').catch(()=>{throw new InputError('草稿不存在，请重新生成',404);}));
-     const add=async()=>{const rows=await library();if(rows.some(e=>e.id===draft.id))return rows;if(rows.length>=500)throw new InputError('已达到本机模板版 500 件新增展品上限，请先备份整理');validateGenerated(draft,[...seeds,...rows].map(e=>e.id));rows.push({...draft,no:String(seeds.length+rows.length+1).padStart(3,'0')});await writeJson(path.join(dataDir,'exhibits.json'),rows);return rows;};
+     const add=async()=>{const rows=await library();if(rows.some(e=>e.id===draft.id))return rows;if(rows.some(e=>simpleTitle(e.title)===simpleTitle(draft.title)))throw new InputError("此标题已有展品，请检查后再加入",409);if(rows.length>=500)throw new InputError('已达到本机模板版 500 件新增展品上限，请先备份整理');validateGenerated(draft,[...seeds,...rows].map(e=>e.id));rows.push({...draft,no:String(seeds.length+rows.length+1).padStart(3,'0')});await writeJson(path.join(dataDir,'exhibits.json'),rows);return rows;};
      const operation=saveQueue.then(add);saveQueue=operation.catch(()=>{});json(res,200,{exhibits:await operation});return;
     }
     if(req.method==='GET'&&url.pathname==='/api/library'){json(res,200,{version:1,exhibits:await library()});return;}
