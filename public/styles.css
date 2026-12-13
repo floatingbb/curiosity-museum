@@ -55,3 +55,5 @@
  .account-sheet-head{position:sticky;top:0;z-index:3;background:var(--paper,#fffdf8)}
  .backup-actions{padding-bottom:env(safe-area-inset-bottom)}
 }
+
+.museum-path{margin:20px 0;padding:16px;border:1px solid #949ec755;border-radius:18px;background:#f6f7fd;color:#283458;font-size:15px;line-height:1.75}.museum-path summary{cursor:pointer;font-weight:600}.museum-path button{background:white;color:#33436b;border:1px solid #c5cde2;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer;min-height:44px;margin:4px 4px 4px 0;white-space:normal;overflow-wrap:anywhere}.museum-path button[aria-pressed=true]{background:#374b85;color:white}.museum-path button:disabled{opacity:.5}.path-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:6px;border-left:2px solid #a5b3d4;padding-left:12px;margin:10px 0}.path-links small{display:block;color:#66769a}.path-links button{text-align:left}
