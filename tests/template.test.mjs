@@ -78,10 +78,14 @@ test('non-ASCII session and CSRF values are rejected without stopping the server
 
 test('full backup restores exhibits and drafts idempotently and rejects unsafe imports before writing',async()=>{
  const a=await fixture(),b=await fixture();try{
-  const first=(await(await a.call('/api/generate',{topic:'复数迭代'})).json()).draft;await a.call('/api/library',{draftId:first.id});const second=(await(await a.call('/api/generate',{topic:'复数迭代'})).json()).draft;
+  const first=(await(await a.call('/api/generate',{topic:'复数迭代'})).json()).draft;await a.call('/api/library',{draftId:first.id});assert.equal((await a.call('/api/generate',{topic:'复数迭代'})).status,409);
+  const second=(await(await a.call('/api/generate',{topic:'边界放大'})).json()).draft;
+  assert.equal((await a.call('/api/library',{draftId:second.id})).status,409);
   const backup=await(await a.call('/api/backup')).json();assert.equal(backup.exhibits.length,1);assert.equal(backup.drafts.length,2);assert(!JSON.stringify(backup).includes(credential));
   assert.equal((await b.call('/api/restore',backup,{Origin:'https://evil.example'})).status,403);
   const corrupt=structuredClone(backup);corrupt.exhibits[0].sources[0][1]='javascript:alert(1)';assert.equal((await b.call('/api/restore',corrupt)).status,400);assert.equal((await(await b.call('/api/library')).json()).exhibits.length,0);
+  // Fixture returns identical titles for every prompt. Give the independent draft a distinct title before restoring it.
+  backup.drafts.find(x=>x.id===second.id).title='边界放大与逃逸判据';
   const imported=await b.call('/api/restore',backup);assert.equal(imported.status,200);assert.equal((await imported.json()).exhibits[0].no,'007');assert.equal((await b.call('/api/restore',backup)).status,200);
   const restored=await(await b.call('/api/backup')).json();assert.equal(restored.exhibits.length,1);assert.equal(restored.drafts.length,2);assert.equal((await b.call('/api/library',{draftId:second.id})).status,200);assert.equal((await(await b.call('/api/library')).json()).exhibits[1].no,'008');
  }finally{await a.close();await b.close();}
